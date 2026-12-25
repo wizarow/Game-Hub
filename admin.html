@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#C9BFF0">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Games night admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;600;700;800&display=swap">
+<style>
+/* The hub's own voice: wall, ink and the controls shared by the hub and its admin page. */
+:root{
+  --wall:#C9BFF0;--ink:#1B1530;--ink-soft:#40356B;--paper:#F7F5FC;
+  --ply:#E6C99B;--ply-lo:#C9A56E;--tape:#EFD98A;--tape-ink:#3A2F10;
+  --ease:cubic-bezier(.16,1,.3,1);
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;min-height:100dvh;overflow-x:hidden;color:var(--ink);font-family:'Schibsted Grotesk',system-ui,sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;
+  background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,0) 40%),var(--wall)}
+::selection{background:var(--ink);color:var(--wall)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+input{caret-color:var(--ink)}
+a{color:inherit}
+
+.stage{max-width:520px;margin:0 auto;padding:max(20px,env(safe-area-inset-top)) 18px max(16px,env(safe-area-inset-bottom))}
+@media (max-width:379px){.stage{padding-left:12px;padding-right:12px}}
+.head{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px}
+h1{margin:0;font-weight:800;font-size:clamp(1.75rem,8vw,2.25rem);line-height:1;letter-spacing:-.03em;white-space:nowrap}
+.by{margin:22px 0 0;font-size:.6875rem;letter-spacing:.05em;color:var(--ink-soft);font-weight:600}
+
+/* name chip */
+.me{position:relative;display:flex;align-items:center;gap:8px;min-width:0;max-width:44vw;min-height:44px;padding:5px 14px 5px 5px;border:0;border-radius:99px;background:var(--paper);font-weight:700;font-size:.9375rem;box-shadow:0 1px 2px rgba(27,21,48,.25)}
+.me .who{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.av{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--paper);font-weight:800}
+.dot,.count{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 5px;border-radius:99px;background:#C2281C;color:#fff;font-size:.75rem;font-weight:800}
+.me .dot{position:absolute;top:-5px;right:-3px}
+
+/* signed out */
+.gsign{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:54px;margin-top:16px;border:0;border-radius:14px;background:var(--ink);color:var(--paper);font-weight:700;font-size:1.0625rem;box-shadow:0 8px 16px rgba(27,21,48,.22)}
+.gsign .g{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#fff}
+.hello p{margin:8px 0 0;text-align:center;font-size:.875rem;font-weight:600;color:var(--ink-soft)}
+
+/* buttons and fields */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border:2px solid var(--ink);border-radius:12px;background:var(--ink);color:var(--paper);font-weight:700;font-size:.9375rem;text-decoration:none;white-space:nowrap}
+.btn.quiet{background:transparent;color:var(--ink)}
+.btn.wide{display:flex;width:100%;margin-top:16px}
+.btn[aria-pressed=false]{background:transparent;color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:default}
+.link{display:block;min-height:44px;margin:0 auto;padding:0 12px;border:0;background:none;font-weight:700;font-size:.9375rem;text-decoration:underline;text-underline-offset:3px}
+
+/* profile sheet */
+.sheet{width:min(100%,480px);max-width:100%;max-height:88dvh;margin:auto auto 0;padding:18px 20px max(20px,env(safe-area-inset-bottom));border:0;border-radius:18px 18px 0 0;background:var(--paper);color:var(--ink);box-shadow:0 -12px 34px rgba(27,21,48,.32)}
+.sheet[open]{animation:rise .4s var(--ease)}
+@keyframes rise{from{transform:translateY(40px);opacity:0}}
+.sheet::backdrop{background:rgba(27,21,48,.45)}
+@media (min-width:600px){.sheet{margin:auto;border-radius:18px}}
+.sh-hd{display:flex;align-items:center;justify-content:space-between}
+.sh-hd h2{margin:0;font-size:1.375rem;font-weight:800}
+.x{display:grid;place-items:center;width:44px;height:44px;margin-right:-10px;border:0;border-radius:50%;background:none}
+.field{margin-top:8px}
+.field label{display:block;margin-bottom:6px;font-size:.875rem;font-weight:700}
+.field span{display:flex;gap:8px}
+.field input{flex:1;min-width:0;min-height:44px;padding:0 12px;border:2px solid var(--ink);border-radius:12px;background:#fff;font-weight:700;font-size:1rem}
+.note{margin-top:18px;padding:14px 16px;background:var(--tape);color:var(--tape-ink);border-radius:3px;transform:rotate(-.6deg);box-shadow:0 1px 3px rgba(27,21,48,.3);font-weight:600;font-size:.9375rem;line-height:1.4}
+.note b{display:block;margin-bottom:2px;font-size:1.0625rem}
+.note .btn{display:flex;width:100%;margin-top:10px}
+.okline{margin:18px 0 0;font-weight:700}
+.fine{margin:18px 0 0;text-align:center;font-size:.8125rem;font-weight:500;color:var(--ink-soft);overflow-wrap:anywhere}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));z-index:20;width:max-content;max-width:calc(100% - 32px);padding:11px 16px;border-radius:12px;background:var(--ink);color:var(--paper);font-weight:600;font-size:.9375rem;line-height:1.3;text-align:center;opacity:0;transform:translate(-50%,8px);pointer-events:none;transition:opacity .25s ease,transform .35s var(--ease)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media (prefers-reduced-motion:reduce){.sheet[open],.toast{animation:none!important;transition:none!important}}
+
+</style>
+<style>
+h2{display:flex;align-items:center;gap:8px;margin:28px 0 12px;font-size:1.0625rem;font-weight:800}
+.say{margin:28px 0 0;font-size:1.0625rem;font-weight:600;line-height:1.45}
+.list{list-style:none;margin:0;padding:2px 14px;border-radius:12px;background:var(--paper);box-shadow:0 1px 2px rgba(27,21,48,.3),0 8px 14px rgba(27,21,48,.14)}
+.list li+li{border-top:1px solid rgba(27,21,48,.16)}
+.person{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;padding:12px 0}
+.person b,.ask b{display:block;font-size:1.0625rem;overflow-wrap:anywhere}
+.person small,.ask small{display:block;font-size:.8125rem;font-weight:500;color:var(--ink-soft);overflow-wrap:anywhere}
+.person .id{flex:1 1 150px;min-width:0}
+.acts{display:flex;gap:8px}
+.acts .btn{min-width:92px;padding:0 12px}
+.btn.stop[aria-pressed=true]{background:#A3241A;border-color:#A3241A;color:#fff}
+.you{font-size:.875rem;font-weight:700;color:var(--ink-soft)}
+.ask{margin:0 0 12px;padding:14px 16px;border-radius:3px;background:var(--tape);color:var(--tape-ink);box-shadow:0 1px 3px rgba(27,21,48,.3)}
+.ask small{color:inherit}
+.ask .acts{margin-top:10px}
+.ask .btn{flex:1}
+.log li{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:9px 0;font-size:.875rem;font-weight:500;line-height:1.35}
+.log b{font-weight:700}
+.log time{flex:none;font-size:.75rem;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+.empty{padding:14px 0;font-weight:600;font-size:.9375rem}
+.head .btn{min-height:40px;padding:0 14px}
+</style>
+</head>
+<body>
+<main class="stage">
+  <header class="head"><h1>Admin</h1><a class="btn quiet" href="./">Games night</a></header>
+  <div id="body"><p class="say">Loading…</p></div>
+</main>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* The one place to edit: names, lines and links for every app.
+   status: 'play' -> the link opens the game
+           'soon' -> the link opens something to look at while it is built (shows an "In the works" tape) */
+/* Adding an app: copy one entry below. A new app gets a readable default box.
+   Optional per-app colours: palette: { bg, fg, rim, chipbg, chipfg }. With no matching preview in previews.js the lid shows text only. */
+window.HUB = {
+  title: 'Games night',
+  /* spine: a shorter name for the box's spine on the shelf. door: true = the app checks who you are. */
+  byline: 'Ishan Atul’s Render',
+  newTab: true,
+  /* Sign-in (Supabase). Both are public values: the project URL and the publishable key, never the secret key.
+     While either is empty the hub shows no sign-in at all. */
+  signin: { url: '', key: '' },
+  /* true: when the hub opens, send each live app one quiet request so a sleeping Render app wakes before a friend taps Start. */
+  warm: true,
+  apps: [
+    {
+      id: 'acquire',
+      name: 'Acquire',
+      line: 'Hidden items. Anonymous writers. Catch them all.',
+      kind: 'Word game',
+      who: '5 to 12 players',
+      count: '5–12',
+      status: 'play',
+      cta: 'Open the app',
+      url: 'https://acquire-miba.onrender.com'
+    },
+    {
+      id: 'judgement',
+      name: 'Judgement',
+      line: 'Call it. Make it. Win it.',
+      kind: 'Card game',
+      who: '1 to 8 players',
+      count: '1–8',
+      status: 'play',
+      cta: 'Open the app',
+      url: 'https://judgement-8vez.onrender.com',
+      door: true
+    },
+    {
+      id: 'asshole',
+      name: 'Asshole',
+      line: 'Everyone reports upward. The Asshole reports to everyone.',
+      kind: 'Card game',
+      who: '1 to 12 players',
+      count: '1–12',
+      status: 'play',
+      cta: 'Open the app',
+      url: 'https://asshole.onrender.com'
+    },
+    {
+      id: 'secret-kale',
+      name: 'Secret Kale',
+      line: 'One team is hiding. Find them.',
+      kind: 'Hidden-role game',
+      who: '5 to 10 players, bots fill empty seats',
+      count: '5–10',
+      status: 'play',
+      cta: 'Open the app',
+      url: 'https://secret-kale.onrender.com'
+    },
+    {
+      id: 'herd-mentality',
+      name: 'Herd Mentality',
+      spine: 'Herd',
+      line: 'Match the biggest herd. Dodge the Pink Cow.',
+      kind: 'Party game',
+      who: '6 to 20 players',
+      count: '6–20',
+      status: 'play',
+      cta: 'Open the app',
+      url: 'https://herd-mentality-9brl.onrender.com'
+    },
+    {
+      id: 'just-one',
+      name: 'Just One',
+      line: 'One-word clues. Matching ones cancel out.',
+      kind: 'Word game',
+      who: '3 to 20 players',
+      count: '3–20',
+      status: 'play',
+      cta: 'Open the app',
+      url: 'https://just-one-v4r3.onrender.com'
+    },
+    {
+      id: 'two-rooms',
+      name: 'Two Rooms and a Boom',
+      spine: 'Two Rooms',
+      line: 'Two teams, two rooms. Keep the Bomber from the President.',
+      kind: 'Hidden-role game',
+      who: '6 to 30 players',
+      count: '6–30',
+      status: 'play',
+      cta: 'Open the app',
+      url: 'https://two-rooms-and-a-boom-lce9.onrender.com'
+    },
+    {
+      id: 'pictionary',
+      name: 'Pictionary',
+      line: 'Bad art, good company.',
+      kind: 'Drawing game',
+      who: '3 to 20 players',
+      count: '3–20',
+      status: 'play',
+      cta: 'Open the app',
+      url: 'https://pictionary-axbu.onrender.com'
+    },
+    {
+      id: 'codenames',
+      name: 'Codenames',
+      line: 'One word. One number. Do not wake the assassin.',
+      kind: 'Word game',
+      who: '2 to 20 players',
+      count: '2–20',
+      status: 'play',
+      cta: 'Open the app',
+      url: 'https://codenames-myk9.onrender.com'
+    }
+  ],
+  /* A link to someone else's site, with a few of its games listed under it. Not apps of yours:
+     no preview, no warm-up. Delete this block to remove the section. */
+  external: {
+    name: 'External site',
+    kind: 'Games from netgames.io',
+    host: 'netgames.io',
+    url: 'https://netgames.io/games/',
+    /* the box's own colours (netgames.io's accent green, as a gradient); same five tokens as an app's palette */
+    palette: { bg: 'linear-gradient(135deg,#26D9A8 0%,#00BC8C 50%,#0AA37D 100%)', fg: '#0E1F19', rim: '#222222', chipbg: '#222222', chipfg: '#FFFFFF' },
+    games: [
+      { name: 'One Night Ultimate Werewolf', line: 'Find the werewolf in one night', count: '3–29', url: 'https://netgames.io/games/onu-werewolf/' },
+      { name: 'Spyfall', line: 'Question your way to the spy', count: '3+', url: 'https://netgames.io/games/spyfall/' },
+      { name: 'Love Letter', line: 'Bluff your way to the Princess', count: '2–4', url: 'https://netgames.io/games/love-letter/' },
+      { name: 'Avalon', line: 'Quests, traitors and the Grail', count: '5–10', url: 'https://netgames.io/games/avalon/' },
+      { name: 'Enigma', line: 'Send secrets, intercept theirs', count: '4+', url: 'https://netgames.io/games/enigma/' }
+    ]
+  }
+};
+window.HUB.byId = function (id) {
+  return window.HUB.apps.filter(function (a) { return a.id === id; })[0];
+};
+/* Anchor attributes shared by every option, so the link behaviour lives here. */
+window.HUB.linkAttrs = function (app) {
+  return 'href="' + app.url + '"' + (window.HUB.newTab ? ' target="_blank" rel="noopener"' : '');
+};
+
+</script>
+<script>
+/* Sign-in for the hub and its admin page.
+   Needs HUB.signin = { url, key } in apps.js. While either is empty, sign-in stays hidden. */
+(function () {
+  var cfg = window.HUB.signin || {};
+  var LIB = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js';
+  var client = null;
+
+  function read(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }
+  function store(k, v) { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} }
+
+  function load() {
+    if (client) return client;
+    client = new Promise(function (ok, no) {
+      var s = document.createElement('script');
+      s.src = LIB;
+      s.onload = function () { ok(window.supabase.createClient(cfg.url, cfg.key, { auth: { flowType: 'pkce' } })); };
+      s.onerror = function () { client = null; no(new Error('Could not load sign-in')); };
+      document.head.appendChild(s);
+    });
+    return client;
+  }
+  function rpc(fn, args) {
+    return load().then(function (c) { return c.rpc(fn, args || {}); }).then(function (r) {
+      if (r.error) throw new Error(r.error.message);
+      return r.data;
+    });
+  }
+  function session() {
+    return load().then(function (c) { return c.auth.getSession(); }).then(function (r) { return r.data.session; });
+  }
+  function signIn() {
+    return load().then(function (c) {
+      return c.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + location.pathname, queryParams: { prompt: 'select_account' } } });
+    });
+  }
+  /* The pass this phone hands to the games. Made once and reused until sign-out. */
+  function pass(userId) {
+    var p = read('gn_pass');
+    function fresh() {
+      return rpc('gn_new_pass').then(function (t) { store('gn_pass', t); store('gn_pass_user', userId); return t; });
+    }
+    if (!p || read('gn_pass_user') !== userId) return fresh();
+    return rpc('gn_check', { p_pass: p }).then(function (who) { return who ? p : fresh(); });
+  }
+  function signOut() {
+    var p = read('gn_pass');
+    return (p ? rpc('gn_drop_pass', { p_pass: p }).catch(function () {}) : Promise.resolve())
+      .then(load)
+      .then(function (c) { return c.auth.signOut({ scope: 'local' }); })
+      .then(function () { store('gn_pass', null); store('gn_pass_user', null); store('gn_me', null); });
+  }
+
+  window.GN = { on: !!(cfg.url && cfg.key), rpc: rpc, session: session, signIn: signIn, signOut: signOut, pass: pass, read: read, store: store };
+})();
+
+</script>
+<script>
+(function () {
+  var body = document.getElementById('body'), busy = false, loaded = false;
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  var toastT = 0;
+  function toast(t) { var el = document.getElementById('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(function () { el.classList.remove('on'); }, 3200); }
+  function say(html) { body.innerHTML = html; loaded = false; }
+  function ago(iso) {
+    var d = new Date(iso), s = (Date.now() - d.getTime()) / 1000;
+    if (s < 60) return 'now';
+    if (s < 3600) return Math.floor(s / 60) + ' min ago';
+    if (s < 86400) return Math.floor(s / 3600) + ' h ago';
+    return d.toLocaleDateString(undefined, { day: 'numeric', month: 'short' });
+  }
+  var DID = { start: 'started a room', join: 'joined', watch: 'joined to watch', claim: 'took their seat back', 'let in': 'was let in', 'asked to host': 'asked to host' };
+  function gameName(id) { var a = HUB.byId(id); return a ? a.name : ''; }
+
+  function paint(people, visits) {
+    var asking = people.filter(function (p) { return p.asked && !p.approved && !p.blocked; });
+    var h = '';
+    if (asking.length) h += '<h2>Asking to host <span class="count">' + asking.length + '</span></h2>' + asking.map(function (p) {
+      return '<div class="ask"><b>' + esc(p.name) + '</b><small>' + esc(p.email) + ' · asked ' + ago(p.asked) + '</small><div class="acts">' +
+        '<button type="button" class="btn" data-a="approve" data-id="' + esc(p.id) + '">Approve</button>' +
+        '<button type="button" class="btn quiet" data-a="notnow" data-id="' + esc(p.id) + '">Not now</button></div></div>';
+    }).join('');
+    h += '<h2>People (' + people.length + ')</h2><ul class="list">' + people.map(function (p) {
+      var acts = p.admin ? '<span class="you">You · admin</span>' :
+        '<div class="acts"><button type="button" class="btn" data-a="host" data-id="' + esc(p.id) + '" aria-pressed="' + !!p.approved + '" aria-label="' + esc(p.name) + ' can host">' + (p.approved ? 'Can host ✓' : 'Can host') + '</button>' +
+        '<button type="button" class="btn stop" data-a="block" data-id="' + esc(p.id) + '" data-name="' + esc(p.name) + '" aria-pressed="' + !!p.blocked + '" aria-label="Block ' + esc(p.name) + '">' + (p.blocked ? 'Blocked' : 'Block') + '</button></div>';
+      return '<li class="person"><span class="id"><b>' + esc(p.name) + '</b><small>' + esc(p.email) + ' · seen ' + ago(p.seen) + '</small></span>' + acts + '</li>';
+    }).join('') + '</ul>';
+    h += '<h2>Recent activity</h2><ul class="list log">' + (visits.length ? visits.map(function (v) {
+      var where = [gameName(v.game), v.room].filter(Boolean).join(' ');
+      return '<li><span><b>' + esc(v.who) + '</b> ' + esc(DID[v.action] || v.action) + (v.action === 'let in' && v.by ? ' by ' + esc(v.by) : '') + (where ? ' · ' + esc(where) : '') + '</span><time datetime="' + esc(v.at) + '">' + ago(v.at) + '</time></li>';
+    }).join('') : '<li class="empty">Nothing yet. Sign-ins and rooms show up here.</li>') + '</ul>';
+    var y = window.scrollY;
+    body.innerHTML = h;
+    window.scrollTo(0, y);
+    loaded = true;
+  }
+  function refresh() {
+    return Promise.all([GN.rpc('gn_admin_people'), GN.rpc('gn_admin_visits')]).then(function (r) { paint(r[0] || [], r[1] || []); });
+  }
+
+  body.addEventListener('click', function (e) {
+    if (e.target.closest('.gsign')) { GN.signIn().catch(function () { toast('Couldn’t reach Google sign-in. Try again.'); }); return; }
+    var b = e.target.closest('[data-a]'); if (!b || busy) return;
+    var a = b.getAttribute('data-a'), args = { p_id: b.getAttribute('data-id') }, on = b.getAttribute('aria-pressed') === 'true';
+    if (a === 'approve') args.p_approved = true;
+    if (a === 'notnow') args.p_approved = false;
+    if (a === 'host') args.p_approved = !on;
+    if (a === 'block') {
+      if (!on && !confirm('Block ' + b.getAttribute('data-name') + '? They can’t join or start rooms until you unblock them.')) return;
+      args.p_blocked = !on;
+    }
+    busy = true; b.disabled = true;
+    GN.rpc('gn_admin_set', args).then(refresh).catch(function () { b.disabled = false; toast('That did not go through. Try again.'); }).then(function () { busy = false; });
+  });
+  document.addEventListener('visibilitychange', function () { if (!document.hidden && loaded && !busy) refresh().catch(function () {}); });
+
+  if (!GN.on) { say('<p class="say">Sign-in isn’t set up yet.</p>'); return; }
+  GN.session().then(function (s) {
+    if (!s) { say('<p class="say">Sign in with the admin account.</p><button type="button" class="gsign">Sign in with Google</button>'); return; }
+    return GN.rpc('gn_me').then(function (me) {
+      if (!me.admin) { say('<p class="say">Only Ishan can open this page. You’re signed in as ' + esc(me.email) + '.</p>'); return; }
+      return refresh();
+    });
+  }).catch(function () { say('<p class="say">Couldn’t reach the list. Check the connection, or whether Supabase is paused, then reload.</p>'); });
+})();
+</script>
+</body></html>

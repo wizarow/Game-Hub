@@ -3,6 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#C9BFF0">
+<meta name="referrer" content="no-referrer">
 <title>Games night</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Courier+Prime:wght@400;700&family=Big+Shoulders:wght@800;900&family=Bricolage+Grotesque:wght@600;800&family=Hanken+Grotesk:wght@500;600;700&family=Fredoka:wght@500;600;700&family=Gochi+Hand&family=Hind:wght@400;500;600&family=Kalam:wght@400;700&family=Special+Elite&family=Archivo+Narrow:wght@400;700&family=Alfa+Slab+One&family=Cutive+Mono&family=Schibsted+Grotesk:wght@500;600;700;800&display=swap">
@@ -196,67 +197,110 @@
 
 </style>
 <style>
+/* The hub's own voice: wall, ink and the controls shared by the hub and its admin page. */
 :root{
-  --wall:#C9BFF0;--wall-lo:#B7ABE6;--ink:#1B1530;--ink-soft:#40356B;
-  --ply:#E6C99B;--ply-lo:#C9A56E;--tape:#EFD98A;
+  --wall:#C9BFF0;--ink:#1B1530;--ink-soft:#40356B;--paper:#F7F5FC;
+  --ply:#E6C99B;--ply-lo:#C9A56E;--tape:#EFD98A;--tape-ink:#3A2F10;
   --ease:cubic-bezier(.16,1,.3,1);
   color-scheme:light;
 }
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;min-height:100vh;min-height:100dvh;overflow-x:hidden;color:var(--ink);font-family:'Schibsted Grotesk',system-ui,sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;
-  background:
-    linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,0) 40%),
-    var(--wall)}
+  background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,0) 40%),var(--wall)}
 ::selection{background:var(--ink);color:var(--wall)}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-button{font:inherit;color:inherit}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+input{caret-color:var(--ink)}
 a{color:inherit}
-[inert]{pointer-events:none}
 
-.stage{min-height:100vh;min-height:100dvh;display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "pile" "by";grid-template-rows:auto 1fr auto;max-width:1180px;margin:0 auto;padding:max(28px,env(safe-area-inset-top)) 18px max(16px,env(safe-area-inset-bottom))}
-.head{grid-area:head;margin-bottom:22px}
-h1{margin:0;font-weight:800;font-size:clamp(2.35rem,10.4vw,3.6rem);line-height:.98;letter-spacing:-.03em;text-wrap:balance}
-.sub{margin:10px 0 0;font-size:1.0625rem;line-height:1.4;color:var(--ink-soft);font-weight:500}
-.by{grid-area:by;margin:22px 0 0;font-size:.6875rem;letter-spacing:.05em;color:var(--ink-soft);font-weight:600}
+.stage{max-width:520px;margin:0 auto;padding:max(20px,env(safe-area-inset-top)) 18px max(16px,env(safe-area-inset-bottom))}
+@media (max-width:379px){.stage{padding-left:12px;padding-right:12px}}
+.head{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px}
+h1{margin:0;font-weight:800;font-size:clamp(1.75rem,8vw,2.25rem);line-height:1;letter-spacing:-.03em;white-space:nowrap}
+.by{margin:22px 0 0;font-size:.6875rem;letter-spacing:.05em;color:var(--ink-soft);font-weight:600}
 
-/* ---------- the pile, standing on a shelf ---------- */
-.col{grid-area:pile;align-self:end;width:100%;max-width:560px;display:flex;flex-direction:column}
-.pile{width:100%;display:flex;flex-direction:column;gap:7px;padding-bottom:0}
+/* name chip */
+.me{position:relative;display:flex;align-items:center;gap:8px;min-width:0;max-width:44vw;min-height:44px;padding:5px 14px 5px 5px;border:0;border-radius:99px;background:var(--paper);font-weight:700;font-size:.9375rem;box-shadow:0 1px 2px rgba(27,21,48,.25)}
+.me .who{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.av{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--paper);font-weight:800}
+.dot,.count{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 5px;border-radius:99px;background:#C2281C;color:#fff;font-size:.75rem;font-weight:800}
+.me .dot{position:absolute;top:-5px;right:-3px}
 
-/* the wall: a string of pennants, one letter each, hung over the pile */
-.garland{margin:0 0 12px;pointer-events:none}
-.garland svg{display:block;width:100%;height:auto;overflow:visible}
-.garland text{font-family:'Schibsted Grotesk',system-ui,sans-serif}
-.fl{animation:fl-in .7s var(--ease) backwards;animation-delay:calc(var(--i)*55ms + 350ms)}
-@keyframes fl-in{from{opacity:0;transform:translateY(-14px)}}
-.shelf{height:26px;border-radius:2px;background:linear-gradient(#F0DBB4 0 34%,var(--ply-lo) 34% 100%);box-shadow:0 14px 22px rgba(27,21,48,.24);margin-top:-1px}
-.box{--rot:0deg;--sx:0px;--bg:#F7F5FC;--fg:#1B1530;--rim:#1B1530;--chipbg:#1B1530;--chipfg:#F7F5FC;position:relative;border-radius:10px;border:3px solid var(--rim);background:var(--bg);color:var(--fg);overflow:clip;
-  box-shadow:0 1px 2px rgba(27,21,48,.3),0 12px 22px rgba(27,21,48,.2);
-  transform:translateX(var(--sx)) rotate(var(--rot));transition:transform .7s var(--ease);
-  animation:drop .8s var(--ease) backwards;animation-delay:calc(var(--n)*110ms + 100ms)}
-@keyframes drop{from{opacity:0;transform:translateY(-34px) rotate(0)}}
-.box:nth-child(4n+1){--sx:-4px;--rot:-.4deg}
-.box:nth-child(4n+2){--sx:5px;--rot:.35deg}
-.box:nth-child(4n+3){--sx:-3px;--rot:-.3deg}
-.box:nth-child(4n+4){--sx:4px;--rot:.4deg}
-.box.open{--sx:0px;--rot:0deg}
+/* signed out */
+.gsign{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:54px;margin-top:16px;border:0;border-radius:14px;background:var(--ink);color:var(--paper);font-weight:700;font-size:1.0625rem;box-shadow:0 8px 16px rgba(27,21,48,.22)}
+.gsign .g{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#fff}
+.hello p{margin:8px 0 0;text-align:center;font-size:.875rem;font-weight:600;color:var(--ink-soft)}
 
-.spine{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:132px;padding:18px 14px 12px 18px;border:0;background:none;color:inherit;text-align:left;cursor:pointer;overflow:hidden}
-.spine:hover .cue{transform:translateX(3px)}
-.spine:focus-visible{outline:3px solid var(--fg);outline-offset:-9px}
-.spine::after{content:'';position:absolute;left:0;right:0;top:10px;height:3px;background:linear-gradient(rgba(0,0,0,.22) 0 1px,rgba(255,255,255,.3) 1px 2px,transparent 2px);pointer-events:none;z-index:2}
+/* buttons and fields */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border:2px solid var(--ink);border-radius:12px;background:var(--ink);color:var(--paper);font-weight:700;font-size:.9375rem;text-decoration:none;white-space:nowrap}
+.btn.quiet{background:transparent;color:var(--ink)}
+.btn.wide{display:flex;width:100%;margin-top:16px}
+.btn[aria-pressed=false]{background:transparent;color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:default}
+.link{display:block;min-height:44px;margin:0 auto;padding:0 12px;border:0;background:none;font-weight:700;font-size:.9375rem;text-decoration:underline;text-underline-offset:3px}
+
+/* profile sheet */
+.sheet{width:min(100%,480px);max-width:100%;max-height:88dvh;margin:auto auto 0;padding:18px 20px max(20px,env(safe-area-inset-bottom));border:0;border-radius:18px 18px 0 0;background:var(--paper);color:var(--ink);box-shadow:0 -12px 34px rgba(27,21,48,.32)}
+.sheet[open]{animation:rise .4s var(--ease)}
+@keyframes rise{from{transform:translateY(40px);opacity:0}}
+.sheet::backdrop{background:rgba(27,21,48,.45)}
+@media (min-width:600px){.sheet{margin:auto;border-radius:18px}}
+.sh-hd{display:flex;align-items:center;justify-content:space-between}
+.sh-hd h2{margin:0;font-size:1.375rem;font-weight:800}
+.x{display:grid;place-items:center;width:44px;height:44px;margin-right:-10px;border:0;border-radius:50%;background:none}
+.field{margin-top:8px}
+.field label{display:block;margin-bottom:6px;font-size:.875rem;font-weight:700}
+.field span{display:flex;gap:8px}
+.field input{flex:1;min-width:0;min-height:44px;padding:0 12px;border:2px solid var(--ink);border-radius:12px;background:#fff;font-weight:700;font-size:1rem}
+.note{margin-top:18px;padding:14px 16px;background:var(--tape);color:var(--tape-ink);border-radius:3px;transform:rotate(-.6deg);box-shadow:0 1px 3px rgba(27,21,48,.3);font-weight:600;font-size:.9375rem;line-height:1.4}
+.note b{display:block;margin-bottom:2px;font-size:1.0625rem}
+.note .btn{display:flex;width:100%;margin-top:10px}
+.okline{margin:18px 0 0;font-weight:700}
+.fine{margin:18px 0 0;text-align:center;font-size:.8125rem;font-weight:500;color:var(--ink-soft);overflow-wrap:anywhere}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));z-index:20;width:max-content;max-width:calc(100% - 32px);padding:11px 16px;border-radius:12px;background:var(--ink);color:var(--paper);font-weight:600;font-size:.9375rem;line-height:1.3;text-align:center;opacity:0;transform:translate(-50%,8px);pointer-events:none;transition:opacity .25s ease,transform .35s var(--ease)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media (prefers-reduced-motion:reduce){.sheet[open],.toast{animation:none!important;transition:none!important}}
+
+</style>
+<style>
+/* ---------- the shelf: every game as an upright box ---------- */
+h2{margin:22px 0 14px;font-size:1rem;font-weight:800;line-height:1.2}
+.spines{display:flex;align-items:flex-end;gap:3px;height:172px;padding:0 1px}
+.s{--h:140px;--b:#F7F5FC;--f:#1B1530;--r:#1B1530;flex:1;min-width:0;height:var(--h);padding:0;border-radius:5px 5px 1px 1px;border:2px solid var(--r);background:var(--b);color:var(--f);display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:pointer;font-weight:800;font-size:.875rem;box-shadow:0 1px 2px rgba(27,21,48,.35),2px 6px 10px rgba(27,21,48,.22);transition:transform .45s var(--ease)}
+.s b{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;font-weight:inherit;line-height:1}
+@media (hover:hover) and (pointer:fine){.s:hover{transform:translateY(-5px)}}
+.s[aria-pressed=true]{transform:translateY(-14px)}
+.s[data-id=acquire]{--h:152px;--b:#2B2FE0;--f:#FFF4E0;--r:#FFC21A;font:900 1.1875rem 'Big Shoulders',Impact,sans-serif;text-transform:uppercase}
+.s[data-id=judgement]{--h:140px;--b:#F4F0E4;--f:#1F3A9A;--r:#C2281C;font:700 1rem 'Kalam',cursive}
+.s[data-id=asshole]{--h:146px;--b:#E9EBEE;--f:#101522;--r:#F25C1F;font:900 .875rem 'Archivo',sans-serif;font-stretch:115%;text-transform:uppercase}
+.s[data-id=secret-kale]{--h:156px;--b:#10224F;--f:#EAF0FF;--r:#F5C542;font:900 1.0625rem 'Big Shoulders',Impact,sans-serif;text-transform:uppercase}
+.s[data-id=herd-mentality]{--h:136px;--b:#d8ebe4;--f:#223a36;--r:#6fae5c;font:400 1.125rem 'Gochi Hand',cursive}
+.s[data-id=just-one]{--h:148px;--b:#f1d36b;--f:#1d1a12;--r:#c02a1d;font:400 .9375rem 'Special Elite',monospace;text-transform:uppercase}
+.s[data-id=two-rooms]{--h:154px;--b:#163f3a;--f:#ffc94a;--r:#e9a825;font:400 .8125rem 'Alfa Slab One',serif}
+.s[data-id=pictionary]{--h:142px;--b:#14110f;--f:#FFFFFF;--r:#ffb400;font:800 .875rem 'Archivo',sans-serif}
+.s[data-id=codenames]{--h:150px;--b:#f2b9b4;--f:#20130f;--r:#b01e1a;font:400 .9375rem 'Cutive Mono',monospace}
+.s[data-id=external]{--h:132px;--b:#00BC8C;--f:#0E1F19;--r:#222222;font:800 .875rem 'Bricolage Grotesque',sans-serif}
+.shelf{height:22px;border-radius:2px;background:linear-gradient(#F0DBB4 0 34%,var(--ply-lo) 34% 100%);box-shadow:0 12px 18px rgba(27,21,48,.24);margin-top:-1px}
+@media (max-width:379px){.spines{gap:2px}.s{font-size:.8125rem}}
+
+/* ---------- the table: the box that has been taken down ---------- */
+.table{margin-top:22px}
+.box{--bg:#F7F5FC;--fg:#1B1530;--rim:#1B1530;--chipbg:#1B1530;--chipfg:#F7F5FC;position:relative;border-radius:10px;border:3px solid var(--rim);background:var(--bg);color:var(--fg);overflow:clip;box-shadow:0 1px 2px rgba(27,21,48,.3),0 12px 22px rgba(27,21,48,.2);animation:take .55s var(--ease) backwards}
+@keyframes take{from{opacity:0;transform:translateY(-22px) rotate(-1.4deg)}}
+.face{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:116px;padding:18px 14px 12px 18px;overflow:hidden}
+.face::after{content:'';position:absolute;left:0;right:0;top:10px;height:3px;background:linear-gradient(rgba(0,0,0,.22) 0 1px,rgba(255,255,255,.3) 1px 2px,transparent 2px);pointer-events:none;z-index:2}
 .ttl{position:relative;z-index:1;display:block}
 .kind{display:block;margin-top:9px;font-weight:600;font-size:.9375rem;line-height:1.2;padding-left:var(--kp,0)}
 .box[data-id=judgement] .kind{--kp:14px}
-.cue{position:relative;z-index:1;flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:7px;transition:transform .35s var(--ease)}
+.cue{position:relative;z-index:1;flex:none}
 .badge{display:inline-flex;align-items:center;min-height:32px;padding:0 13px;border-radius:99px;font-weight:700;font-size:.9375rem;white-space:nowrap;background:var(--chipbg);color:var(--chipfg)}
-.plus{width:30px;height:30px;border-radius:50%;border:2.5px solid currentColor;display:flex;align-items:center;justify-content:center;transition:transform .5s var(--ease)}
-.box.open .plus{transform:rotate(45deg)}
-.box.soon .spine{padding-top:36px}
-.tape{position:absolute;left:18px;top:16px;z-index:3;transform:rotate(-2.5deg);background:var(--tape);color:#3a2f10;font-weight:700;font-size:.75rem;letter-spacing:.01em;padding:.18rem .6rem;box-shadow:0 1px 2px rgba(0,0,0,.25)}
 
-/* spine prints, one per game */
+/* each box wears its own app's print */
 .box[data-id=acquire]{--bg:#2B2FE0;--fg:#FFF4E0;--rim:#FFC21A;--chipbg:#FFC21A;--chipfg:#14110F}
 .box[data-id=judgement]{--bg:#F4F0E4;--fg:#1F3A9A;--rim:#C2281C;--chipbg:#1F3A9A;--chipfg:#F4F0E4}
 .box[data-id=asshole]{--bg:#E9EBEE;--fg:#101522;--rim:#F25C1F;--chipbg:#F25C1F;--chipfg:#101522}
@@ -270,18 +314,18 @@ h1{margin:0;font-weight:800;font-size:clamp(2.35rem,10.4vw,3.6rem);line-height:.
 .mt .r{background:linear-gradient(#CF2D43,#B3213A);justify-content:flex-end}
 .mt b{position:absolute;left:50%;top:50%;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;background:#F5C542;color:#060C22;border:2.5px solid #060C22;font:900 15px/19px 'Big Shoulders',Impact,sans-serif;text-align:center}
 .box[data-id=herd-mentality]{--bg:#d8ebe4;--fg:#223a36;--rim:#6fae5c;--chipbg:#223a36;--chipfg:#FFFFFF}
-.box[data-id=herd-mentality] .spine{padding-bottom:20px}
+.box[data-id=herd-mentality] .face{padding-bottom:20px}
 .box[data-id=herd-mentality] .kind{position:relative}
-.spine .h-grass{position:absolute;left:0;right:0;bottom:0;width:100%;height:14px;pointer-events:none}
+.face .h-grass{position:absolute;left:0;right:0;bottom:0;width:100%;height:14px;pointer-events:none}
 .t-herd{display:block}
 .t-herd .tiles{display:flex;gap:4px}
 .t-herd .tiles i{width:31px;height:34px;border-radius:8px;background:var(--c);color:#fff;font:600 23px/34px 'Fredoka',system-ui,sans-serif;font-style:normal;text-align:center;transform:rotate(var(--r));box-shadow:inset 0 -3px 0 rgba(0,0,0,.18),0 2px 4px rgba(10,30,26,.3)}
 .t-herd b{display:block;margin-top:3px;font:400 2.15rem/1 'Gochi Hand','Comic Sans MS',cursive}
 .moo{flex:none;transform:rotate(7deg);filter:drop-shadow(0 3px 3px rgba(10,30,26,.22))}
 .box[data-id=just-one]{--bg:#f1d36b;--fg:#1d1a12;--rim:#c02a1d;--chipbg:#c02a1d;--chipfg:#FFFFFF}
-.box[data-id=just-one] .spine{padding-bottom:22px}
+.box[data-id=just-one] .face{padding-bottom:22px}
 .box[data-id=just-one] .kind{position:relative}
-.spine .t-hill{position:absolute;left:0;right:0;bottom:0;width:100%;height:14px;pointer-events:none}
+.face .t-hill{position:absolute;left:0;right:0;bottom:0;width:100%;height:14px;pointer-events:none}
 .t-one{display:flex;flex-direction:column;align-items:flex-start;gap:3px;font:2rem/1 'Special Elite','Courier New',monospace;text-transform:uppercase}
 .t-one span{background:#fbf8ec;padding:.18rem .45rem 0;box-shadow:0 2px 4px rgba(60,40,0,.4);transform:rotate(-3deg)}
 .t-one span+span{background:#c02a1d;color:#fff;margin-left:1.9rem;transform:rotate(2deg)}
@@ -291,21 +335,19 @@ h1{margin:0;font-weight:800;font-size:clamp(2.35rem,10.4vw,3.6rem);line-height:.
 .pframe{flex:none;width:72px;height:60px;border-radius:10px;overflow:hidden}
 .pframe svg{display:block;width:100%;height:100%}
 .box[data-id=codenames]{--bg:#f2b9b4;--fg:#20130f;--rim:#b01e1a;--chipbg:#20130f;--chipfg:#fdf3ee}
-.box[data-id=codenames] .spine{padding-top:24px}
-.box[data-id=codenames] .spine::before{content:'';position:absolute;left:0;right:0;top:5px;height:9px;background:radial-gradient(circle,#7a3b39 3.5px,transparent 4px) 0 0/18px 9px repeat-x}
+.box[data-id=codenames] .face{padding-top:24px}
+.box[data-id=codenames] .face::before{content:'';position:absolute;left:0;right:0;top:5px;height:9px;background:radial-gradient(circle,#7a3b39 3.5px,transparent 4px) 0 0/18px 9px repeat-x}
 .t-cn{display:flex;flex-direction:column;align-items:flex-start;gap:3px;font:1.8rem/1 'Cutive Mono','Courier New',monospace}
 .t-cn span{background:#fdf3ee;padding:.18rem .4rem .05rem;box-shadow:0 2px 4px rgba(60,20,10,.35);transform:rotate(-3deg)}
 .t-cn span+span{background:#b01e1a;color:#fff;margin-left:.9rem;transform:rotate(2deg)}
 .spies{flex:none;width:66px;height:62px}
-@media (max-width:379px){.t-pic{font-size:1.55rem}.pframe{width:56px;height:50px}.t-cn{font-size:1.5rem}.spies{width:54px;height:52px}}
 .box[data-id=two-rooms]{--bg:#163f3a;--fg:#f4e6c4;--rim:#e9a825;--chipbg:#c93723;--chipfg:#fff3d8}
 .t-two{display:flex;flex-direction:column;color:#ffc94a;font:1.6rem/1.12 'Alfa Slab One',Rockwell,serif;white-space:nowrap}
 .tbox{flex:none;display:grid;place-items:center;width:74px;height:66px;background:#e9a825;border:2px solid #2a1a12;border-radius:8px;box-shadow:inset 0 0 0 3px #e9a825,inset 0 0 0 4.5px #2a1a12}
 .tbox svg{width:48px;height:48px}
-@media (max-width:379px){.t-two{font-size:1.35rem}.tbox{width:58px;height:54px}.tbox svg{width:38px;height:38px}}
 .kind .nb{white-space:nowrap}
-.box[data-id=judgement] .spine{background-image:repeating-linear-gradient(to bottom,transparent 0 27px,rgba(31,58,154,.17) 27px 28px);background-position:0 12px}
-.box[data-id=judgement] .spine::before{content:'';position:absolute;left:12px;top:0;bottom:0;width:2px;background:rgba(194,40,28,.5)}
+.box[data-id=judgement] .face{background-image:repeating-linear-gradient(to bottom,transparent 0 27px,rgba(31,58,154,.17) 27px 28px);background-position:0 12px}
+.box[data-id=judgement] .face::before{content:'';position:absolute;left:12px;top:0;bottom:0;width:2px;background:rgba(194,40,28,.5)}
 .t-acq{font-family:'Big Shoulders',Impact,sans-serif;font-weight:900;font-size:clamp(2.7rem,14.5vw,3.6rem);line-height:.82;text-transform:uppercase;letter-spacing:-.005em}
 .t-jud{font-family:'Kalam',cursive;font-weight:700;font-size:clamp(1.9rem,9.2vw,2.35rem);line-height:1;padding-left:14px;display:block;white-space:nowrap}
 .t-ass{font-family:'Archivo',sans-serif;font-weight:900;font-stretch:125%;font-size:1.7rem;line-height:.95;text-transform:uppercase;letter-spacing:-.005em}
@@ -319,27 +361,18 @@ h1{margin:0;font-weight:800;font-size:clamp(2.35rem,10.4vw,3.6rem);line-height:.
 .org .r{border-color:#B83600}
 .org .row{display:flex;gap:3px}
 .org .row i{width:19px}
-@media (max-width:379px){.t-ass{font-size:1.5rem}.org{width:54px}.org i{width:40px}.org .row i{width:16px}}
 .deco{position:relative;z-index:0;margin-left:auto}
 .jc{flex:none;width:64px;height:58px}
-@media (max-width:379px){.t-jud{font-size:1.85rem}.jc{width:52px;height:48px}}
 
-/* the lid: pulled out to show the game */
-.lid{display:grid;grid-template-rows:0fr;transition:grid-template-rows .65s var(--ease)}
-.box.open .lid{grid-template-rows:1fr}
-.lid-in{min-height:0;overflow:hidden}
-.lid-pad{padding:4px 16px 20px;display:grid;gap:16px;opacity:0;transform:translateY(8px);transition:opacity .45s ease,transform .6s var(--ease)}
-.box.open .lid-pad{opacity:1;transform:none;transition-delay:.12s}
+/* inside the box */
+.lid-pad{padding:4px 16px 20px;display:grid;gap:16px}
 .shot{display:block;border-radius:10px;overflow:hidden;box-shadow:0 0 0 3px color-mix(in srgb,var(--fg) 30%,transparent)}
 .shot .pv{aspect-ratio:330/280;width:100%}
 .shot:hover{box-shadow:0 0 0 3px var(--fg)}
 .box[data-id=asshole] .shot .pv{aspect-ratio:330/270}
 .box[data-id=secret-kale] .shot .pv{aspect-ratio:330/310}
 .box[data-id=herd-mentality] .shot .pv{aspect-ratio:330/264}
-.box[data-id=just-one] .shot .pv{aspect-ratio:330/316}
-.box[data-id=two-rooms] .shot .pv{aspect-ratio:330/316}
-.box[data-id=pictionary] .shot .pv{aspect-ratio:330/316}
-.box[data-id=codenames] .shot .pv{aspect-ratio:330/316}
+.box[data-id=just-one] .shot .pv,.box[data-id=two-rooms] .shot .pv,.box[data-id=pictionary] .shot .pv,.box[data-id=codenames] .shot .pv{aspect-ratio:330/316}
 .txt p{margin:0;font-size:1.1875rem;line-height:1.35;font-weight:600;max-width:34ch}
 .txt .meta{margin-top:6px;font-size:.9375rem;font-weight:500;opacity:.8}
 .go{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:58px;margin-top:16px;padding:0 1.25rem 0 1.4rem;border-radius:14px;background:var(--chipbg);color:var(--chipfg);text-decoration:none;font-weight:700;font-size:1.1875rem;transition:transform .25s var(--ease)}
@@ -350,10 +383,9 @@ h1{margin:0;font-weight:800;font-size:clamp(2.35rem,10.4vw,3.6rem);line-height:.
 .box[data-warm=waking] .warm::before{animation:wake 1.1s ease-in-out infinite alternate}
 @keyframes wake{from{opacity:.25}to{opacity:1}}
 .go:focus-visible,.shot:focus-visible{outline-color:var(--fg)}
-.go{scroll-margin-bottom:24px}
 
-/* External site: its own print (green, a miniature shelf of games on the spine). The box opens into that site's games. */
-.box[data-id=external] .spine{background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.16) 0 2px,transparent 2px 13px)}
+/* External site: its own print. The box holds that site's games. */
+.box[data-id=external] .face{background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.16) 0 2px,transparent 2px 13px)}
 .t-ext{display:block;font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:clamp(1.55rem,7.6vw,2.15rem);line-height:.92;letter-spacing:-.025em}
 .t-ext span{display:block}
 .t-ext span+span{font-weight:600}
@@ -368,41 +400,40 @@ h1{margin:0;font-weight:800;font-size:clamp(2.35rem,10.4vw,3.6rem);line-height:.
 .ext-line{display:block;margin-top:2px;font-size:.875rem;line-height:1.3;font-weight:500;opacity:.82}
 .ext-n{display:inline-flex;align-items:center;justify-content:center;min-width:48px;height:30px;padding:0 10px;border:2px solid currentColor;border-radius:99px;font-weight:700;font-size:.875rem;white-space:nowrap}
 
+@media (max-width:379px){.t-pic{font-size:1.55rem}.pframe{width:56px;height:50px}.t-cn{font-size:1.5rem}.spies{width:54px;height:52px}.t-two{font-size:1.35rem}.tbox{width:58px;height:54px}.tbox svg{width:38px;height:38px}.t-ass{font-size:1.5rem}.org{width:54px}.org i{width:40px}.org .row i{width:16px}.t-jud{font-size:1.85rem}.jc{width:52px;height:48px}}
 @media (max-width:359px){.dots,.org,.mt,.gs,.moo,.bird,.tbox,.jc,.pframe,.spies{display:none}}
-@media (min-width:600px){.t-one{font-size:2.7rem}.bird{width:112px;height:95px}.t-two{font-size:2.6rem}.tbox{width:108px;height:94px}.tbox svg{width:70px;height:70px}.t-herd .tiles i{width:42px;height:46px;font-size:31px;line-height:46px}.t-herd b{font-size:2.9rem}.moo{width:88px;height:88px}.t-ext{font-size:3.2rem}.gs{gap:5px;height:62px}.gs i{width:12px;height:calc(var(--h)*1.25)}.t-kal span{font-size:1.8rem}.t-kal b{font-size:4.6rem}.mt{width:92px;height:42px}.mt i{font-size:20px}.mt b{width:30px;height:30px;margin:-15px 0 0 -15px;font-size:19px;line-height:24px}.dots{grid-template-columns:repeat(3,18px);gap:5px}.dots i{width:18px;height:18px}.t-acq{font-size:4.6rem}.t-jud{font-size:3.1rem}.jc{width:100px;height:92px}.t-pic{font-size:2.8rem}.pframe{width:108px;height:88px}.t-cn{font-size:2.6rem}.spies{width:100px;height:94px}.t-ass{font-size:2.3rem}.spine{min-height:150px;padding:20px 20px 14px 26px}.org{width:84px}.org i{width:58px;height:11px}.org .row i{width:25px}}
 @media (min-width:960px){
-  .stage{grid-template-columns:minmax(300px,5fr) minmax(0,7fr);grid-template-areas:"head pile" "by by";grid-template-rows:1fr auto;column-gap:56px;padding:56px 40px 24px}
-  .head{align-self:start;margin-top:12px;position:sticky;top:56px}
-  h1{font-size:clamp(3.6rem,6vw,5.2rem)}
-  .col{max-width:none;justify-self:stretch;align-self:center}
-  .stage{align-items:stretch}
-  .lid-pad{grid-template-columns:minmax(0,300px) 1fr;align-items:center;gap:28px;padding:6px 22px 24px}
-  .shot .pv{aspect-ratio:300/260}
-  .box[data-id=asshole] .shot .pv{aspect-ratio:300/245}
-  .box[data-id=secret-kale] .shot .pv{aspect-ratio:300/282}
-  .box[data-id=herd-mentality] .shot .pv{aspect-ratio:300/240}
-  .box[data-id=just-one] .shot .pv{aspect-ratio:300/288}
-  .box[data-id=two-rooms] .shot .pv{aspect-ratio:300/288}
-  .box[data-id=pictionary] .shot .pv{aspect-ratio:300/288}
-  .box[data-id=codenames] .shot .pv{aspect-ratio:300/288}
-  .lid-pad.noshot{grid-template-columns:1fr}
-  .ext-list{display:grid;grid-template-columns:1fr 1fr;column-gap:28px}
+  .stage{max-width:1100px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,480px);grid-template-areas:"head head" "start table" "by by";grid-template-rows:auto 1fr auto;column-gap:48px;align-content:start}
+  .head,.hello{grid-area:head}
+  .hello{margin-top:56px}
+  .start{grid-area:start;align-self:start;position:sticky;top:24px}
+  .table{grid-area:table;margin-top:22px}
+  .by{grid-area:by}
+  .spines{height:232px;gap:5px}
+  .s{height:calc(var(--h) * 1.38)}
+  .s b{font-size:1.2em}
 }
-@media (prefers-reduced-motion:reduce){.box,.lid,.lid-pad,.plus,.cue,.go,.warm::before,.fl,.ext-list a{animation:none!important;transition:none!important}}
+.by a{display:inline-block;margin:-14px 0;padding:14px 6px}
+@media (prefers-reduced-motion:reduce){.box,.s,.go,.warm::before,.ext-list a{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <main class="stage">
   <header class="head">
-    <h1>What are we playing?</h1>
-    <p class="sub">Pull a box off the pile.</p>
+    <h1>Games night</h1>
+    <div id="chip"></div>
   </header>
-  <div class="col">
-    <div class="garland" id="garland" aria-hidden="true"></div>
-    <div class="pile" id="pile"></div>
-  </div>
-  <p class="by" id="by"></p>
+  <div class="hello" id="hello"></div>
+  <section class="start" aria-labelledby="h-start">
+    <h2 id="h-start">Start something</h2>
+    <div class="spines" id="spines" role="group" aria-label="Games on the shelf"></div>
+    <div class="shelf" aria-hidden="true"></div>
+  </section>
+  <section class="table" id="table" aria-live="polite"></section>
+  <p class="by"><span id="by"></span> · <a href="privacy.html">Privacy</a></p>
 </main>
+<dialog class="sheet" id="sheet" aria-label="Your profile"></dialog>
+<div class="toast" id="toast" role="status"></div>
 
 <script>
 /* The one place to edit: names, lines and links for every app.
@@ -412,9 +443,12 @@ h1{margin:0;font-weight:800;font-size:clamp(2.35rem,10.4vw,3.6rem);line-height:.
    Optional per-app colours: palette: { bg, fg, rim, chipbg, chipfg }. With no matching preview in previews.js the lid shows text only. */
 window.HUB = {
   title: 'Games night',
-  /* The pennants over the pile spell the title. To spell something else, add  banner: 'Your words',  here. */
+  /* spine: a shorter name for the box's spine on the shelf. door: true = the app checks who you are. */
   byline: 'Ishan Atul’s Render',
   newTab: true,
+  /* Sign-in (Supabase). Both are public values: the project URL and the publishable key, never the secret key.
+     While either is empty the hub shows no sign-in at all. */
+  signin: { url: '', key: '' },
   /* true: when the hub opens, send each live app one quiet request so a sleeping Render app wakes before a friend taps Start. */
   warm: true,
   apps: [
@@ -438,7 +472,8 @@ window.HUB = {
       count: '1–8',
       status: 'play',
       cta: 'Open the app',
-      url: 'https://judgement-8vez.onrender.com'
+      url: 'https://judgement-8vez.onrender.com',
+      door: true
     },
     {
       id: 'asshole',
@@ -465,6 +500,7 @@ window.HUB = {
     {
       id: 'herd-mentality',
       name: 'Herd Mentality',
+      spine: 'Herd',
       line: 'Match the biggest herd. Dodge the Pink Cow.',
       kind: 'Party game',
       who: '6 to 20 players',
@@ -487,6 +523,7 @@ window.HUB = {
     {
       id: 'two-rooms',
       name: 'Two Rooms and a Boom',
+      spine: 'Two Rooms',
       line: 'Two teams, two rooms. Keep the Bomber from the President.',
       kind: 'Hidden-role game',
       who: '6 to 30 players',
@@ -736,12 +773,74 @@ window.HUB.linkAttrs = function (app) {
 
 </script>
 <script>
+/* Sign-in for the hub and its admin page.
+   Needs HUB.signin = { url, key } in apps.js. While either is empty, sign-in stays hidden. */
 (function () {
-  var apps = HUB.apps, pile = document.getElementById('pile');
+  var cfg = window.HUB.signin || {};
+  var LIB = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js';
+  var client = null;
+
+  function read(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }
+  function store(k, v) { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} }
+
+  function load() {
+    if (client) return client;
+    client = new Promise(function (ok, no) {
+      var s = document.createElement('script');
+      s.src = LIB;
+      s.onload = function () { ok(window.supabase.createClient(cfg.url, cfg.key, { auth: { flowType: 'pkce' } })); };
+      s.onerror = function () { client = null; no(new Error('Could not load sign-in')); };
+      document.head.appendChild(s);
+    });
+    return client;
+  }
+  function rpc(fn, args) {
+    return load().then(function (c) { return c.rpc(fn, args || {}); }).then(function (r) {
+      if (r.error) throw new Error(r.error.message);
+      return r.data;
+    });
+  }
+  function session() {
+    return load().then(function (c) { return c.auth.getSession(); }).then(function (r) { return r.data.session; });
+  }
+  function signIn() {
+    return load().then(function (c) {
+      return c.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + location.pathname, queryParams: { prompt: 'select_account' } } });
+    });
+  }
+  /* The pass this phone hands to the games. Made once and reused until sign-out. */
+  function pass(userId) {
+    var p = read('gn_pass');
+    function fresh() {
+      return rpc('gn_new_pass').then(function (t) { store('gn_pass', t); store('gn_pass_user', userId); return t; });
+    }
+    if (!p || read('gn_pass_user') !== userId) return fresh();
+    return rpc('gn_check', { p_pass: p }).then(function (who) { return who ? p : fresh(); });
+  }
+  function signOut() {
+    var p = read('gn_pass');
+    return (p ? rpc('gn_drop_pass', { p_pass: p }).catch(function () {}) : Promise.resolve())
+      .then(load)
+      .then(function (c) { return c.auth.signOut({ scope: 'local' }); })
+      .then(function () { store('gn_pass', null); store('gn_pass_user', null); store('gn_me', null); });
+  }
+
+  window.GN = { on: !!(cfg.url && cfg.key), rpc: rpc, session: session, signIn: signIn, signOut: signOut, pass: pass, read: read, store: store };
+})();
+
+</script>
+<script>
+(function () {
+  var apps = HUB.apps, ex = HUB.external;
+  var spines = document.getElementById('spines'), table = document.getElementById('table');
+  var chip = document.getElementById('chip'), hello = document.getElementById('hello'), sheet = document.getElementById('sheet');
   document.getElementById('by').textContent = HUB.byline;
   var arrow = '<svg width="24" height="24" viewBox="0 0 34 34" fill="none" aria-hidden="true"><path d="M4 17h24M19 7l10 10-10 10" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  var plus = '<span class="plus" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span>';
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  var toastT = 0;
+  function toast(t) { var el = document.getElementById('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(function () { el.classList.remove('on'); }, 3200); }
 
+  /* ---------- the boxes ---------- */
   function title(a) {
     if (a.id === 'acquire') return '<span class="t-acq">Acquire</span>';
     if (a.id === 'judgement') return '<span class="t-jud">Judgement</span>';
@@ -768,110 +867,90 @@ window.HUB.linkAttrs = function (app) {
         '<g transform="translate(50 37) rotate(10)">' + face + rank('A', '#1F3A9A') + '<path transform="translate(1 6) scale(1.15)" fill="#1F3A9A" d="M0-10C3-5 10-1 10 4C10 8 5 10 1.5 6.5C2 9 2.5 10 4 11H-4C-2.5 10-2 9-1.5 6.5C-5 10-10 8-10 4C-10-1-3-5 0-10Z"/></g>' +
         '</svg></span>';
     }
-    if (a.id === 'asshole') {
-      return '<span class="deco org" aria-hidden="true"><i class="f"></i><i></i><span class="row"><i></i><i></i><i></i></span><i class="d"></i><i class="d r"></i></span>';
-    }
+    if (a.id === 'asshole') return '<span class="deco org" aria-hidden="true"><i class="f"></i><i></i><span class="row"><i></i><i></i><i></i></span><i class="d"></i><i class="d r"></i></span>';
     if (a.id === 'herd-mentality') return '<span class="deco" aria-hidden="true">' + HubPreview.cow(64, '#fffdf6', 'wink', 'moo') + '</span>' + HubPreview.grass;
     if (a.id === 'pictionary') return '<span class="deco pframe" aria-hidden="true">' + HubPreview.poster + '</span>';
     if (a.id === 'codenames') return '<span class="deco spies" aria-hidden="true">' + HubPreview.spies + '</span>';
     if (a.id === 'two-rooms') return '<span class="deco tbox" aria-hidden="true">' + HubPreview.keg('') + '</span>';
     if (a.id === 'just-one') return '<span class="deco" aria-hidden="true">' + HubPreview.pigeon(84, true, false, 'bird') + '</span>' + HubPreview.hill;
-    if (a.id === 'secret-kale') {
-      return '<span class="deco mt" aria-hidden="true"><i class="d">D</i><b>?</b><i class="r">R</i></span>';
-    }
+    if (a.id === 'secret-kale') return '<span class="deco mt" aria-hidden="true"><i class="d">D</i><b>?</b><i class="r">R</i></span>';
     return '<span class="deco"></span>';
   }
-
-  /* External site: a box like the others, with its own print. It opens into that site's games. */
-  var ex = HUB.external;
-  function extHTML(i) {
-    if (!ex || !ex.games || !ex.games.length) return '';
-    var n = ex.games.length, id = 'lid-external';
-    var pal = ex.palette ? ['bg', 'fg', 'rim', 'chipbg', 'chipfg'].map(function (k) { return ex.palette[k] ? '--' + k + ':' + ex.palette[k] + ';' : ''; }).join('') : '';
+  function palette(p) {
+    return p ? ['bg', 'fg', 'rim', 'chipbg', 'chipfg'].map(function (k) { return p[k] ? '--' + k + ':' + p[k] + ';' : ''; }).join('') : '';
+  }
+  function appBox(a) {
+    var shot = HubPreview.has(a.id), door = a.door ? ' data-door' : '';
+    return '<article class="box" data-id="' + a.id + '" style="' + palette(a.palette) + '" aria-label="' + a.name + '">' +
+      '<div class="face"><span class="ttl">' + title(a) + '<span class="kind">' + a.kind + ' · <span class="nb">' + a.count + ' players</span></span></span>' + deco(a) +
+      '<span class="cue"><span class="badge">' + a.count + '</span></span></div>' +
+      '<div class="lid-pad">' +
+        (shot ? '<a class="shot" ' + HUB.linkAttrs(a) + door + ' tabindex="-1" aria-label="' + a.cta + ': ' + a.name + '"><span data-pv="' + a.id + '" style="display:block"></span></a>' : '') +
+        '<div class="txt"><p>' + a.line + '</p><p class="meta">' + a.kind + ' · ' + a.who + '</p>' +
+        '<a class="go" ' + HUB.linkAttrs(a) + door + '><span>' + a.cta + '</span>' + arrow + '</a><p class="warm" role="status"></p></div>' +
+      '</div></article>';
+  }
+  function extBox() {
+    var n = ex.games.length;
     var hs = [34, 44, 30, 40, 36, 28], cs = ['#222222', '#FFFFFF', '#375A7F', '#222222', '#FFFFFF', '#375A7F'];
     var gs = '<span class="deco gs" aria-hidden="true">' + ex.games.slice(0, 6).map(function (g, k) { return '<i style="--h:' + hs[k] + 'px;--c:' + cs[k] + '"></i>'; }).join('') + '</span>';
     var out = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 18L18 6M8 6h10v10" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
     var rows = ex.games.map(function (g) {
       return '<li><a href="' + g.url + '" target="_blank" rel="noopener noreferrer"><span><span class="ext-name">' + g.name + '</span><span class="ext-line">' + g.line + '</span></span><span class="ext-n">' + g.count + '</span></a></li>';
     }).join('');
-    return '<article class="box" data-id="external" style="--n:' + i + ';' + pal + '">' +
-      '<button class="spine" type="button" aria-expanded="false" aria-controls="' + id + '">' +
-        '<span class="ttl"><span class="t-ext"><span>External</span><span>site</span></span><span class="kind">' + ex.kind + '</span></span>' + gs +
-        '<span class="cue"><span class="badge">' + n + ' games</span>' + plus + '</span>' +
-      '</button>' +
-      '<div class="lid" id="' + id + '" role="region" aria-label="' + ex.name + '" inert><div class="lid-in"><div class="lid-pad noshot"><div class="txt">' +
-        '<p>' + n + ' more games, hosted on ' + ex.host + '.</p><p class="meta">External site · each one opens in a new tab</p>' +
-        '<ul class="ext-list" aria-label="Games on ' + ex.host + '">' + rows + '</ul>' +
-        '<a class="go" href="' + ex.url + '" target="_blank" rel="noopener noreferrer"><span>See all on ' + ex.host + '</span>' + out + '</a>' +
-      '</div></div></div></div></article>';
+    return '<article class="box" data-id="external" style="' + palette(ex.palette) + '" aria-label="' + ex.name + '">' +
+      '<div class="face"><span class="ttl"><span class="t-ext"><span>External</span><span>site</span></span><span class="kind">' + ex.kind + '</span></span>' + gs +
+      '<span class="cue"><span class="badge">' + n + ' games</span></span></div>' +
+      '<div class="lid-pad"><div class="txt"><p>' + n + ' more games, hosted on ' + ex.host + '.</p><p class="meta">External site · each one opens in a new tab</p>' +
+      '<ul class="ext-list" aria-label="Games on ' + ex.host + '">' + rows + '</ul>' +
+      '<a class="go" href="' + ex.url + '" target="_blank" rel="noopener noreferrer"><span>See all on ' + ex.host + '</span>' + out + '</a></div></div></article>';
   }
 
-  var html = '';
-  apps.forEach(function (a, i) {
-    var id = 'lid-' + a.id;
-    var pal = a.palette ? ['bg', 'fg', 'rim', 'chipbg', 'chipfg'].map(function (k) { return a.palette[k] ? '--' + k + ':' + a.palette[k] + ';' : ''; }).join('') : '';
-    var shot = HubPreview.has(a.id);
-    html += '<article class="box' + (a.status === 'soon' ? ' soon' : '') + '" data-id="' + a.id + '" style="--n:' + i + ';' + pal + '">' +
-      '<button class="spine" type="button" aria-expanded="false" aria-controls="' + id + '">' +
-        '<span class="ttl">' + title(a) + '<span class="kind">' + a.kind + ' · <span class="nb">' + a.count + ' players</span></span></span>' + deco(a) +
-        '<span class="cue"><span class="badge">' + a.count + '</span>' + plus + '</span>' +
-        (a.status === 'soon' ? '<span class="tape">In the works</span>' : '') +
-      '</button>' +
-      '<div class="lid" id="' + id + '" role="region" aria-label="' + a.name + '" inert><div class="lid-in"><div class="lid-pad' + (shot ? '' : ' noshot') + '">' +
-        (shot ? '<a class="shot" ' + HUB.linkAttrs(a) + ' tabindex="-1" aria-label="' + a.cta + ': ' + a.name + '"><span data-pv="' + a.id + '" style="display:block"></span></a>' : '') +
-        '<div class="txt"><p>' + a.line + '</p><p class="meta">' + a.kind + ' · ' + a.who + '</p>' +
-        '<a class="go" ' + HUB.linkAttrs(a) + '><span>' + a.cta + '</span>' + arrow + '</a><p class="warm" role="status"></p></div>' +
-      '</div></div></div></article>';
-  });
-  pile.innerHTML = html + extHTML(apps.length) + '<div class="shelf" aria-hidden="true"></div>';
-  HubPreview.mount(pile);
+  var shelved = apps.map(function (a) { return { id: a.id, label: a.spine || a.name, name: a.name, who: a.who }; });
+  if (ex && ex.games && ex.games.length) shelved.push({ id: 'external', label: 'External', name: ex.name, who: ex.games.length + ' games on ' + ex.host });
+  spines.innerHTML = shelved.map(function (s) {
+    return '<button type="button" class="s" data-id="' + s.id + '" aria-pressed="false" aria-label="' + s.name + ', ' + s.who + '"><b>' + s.label + '</b></button>';
+  }).join('');
 
-  /* the wall: pennants spelling HUB.banner, hung from two nails */
-  (function () {
-    var host = document.getElementById('garland'), ch = String(HUB.banner || HUB.title || '').toUpperCase().split('');
-    if (!host || !ch.length) return;
-    var W = 380, n = ch.length, pitch = Math.min(36, (W - 44) / n), x0 = W / 2 - pitch * (n - 1) / 2,
-        xl = 10, xr = W - 10, y0 = 9, sag = 20, k = 0, flags = '',
-        pal = [['#EFD98A', '#1B1530'], ['#F7F5FC', '#1B1530'], ['#1B1530', '#F7F5FC'], ['#E6C99B', '#1B1530']];
-    function sy(x) { var t = (x - xl) / (xr - xl); return y0 + 4 * sag * t * (1 - t); }
-    function sl(x) { var t = (x - xl) / (xr - xl); return Math.atan(4 * sag * (1 - 2 * t) / (xr - xl)) * 180 / Math.PI; }
-    ch.forEach(function (c, i) {
-      if (c === ' ') return;
-      var x = x0 + pitch * i, p = pal[k % pal.length], wob = ((k * 37) % 7 - 3) * .6;
-      flags += '<g transform="translate(' + x.toFixed(1) + ' ' + sy(x).toFixed(1) + ') rotate(' + (sl(x) + wob).toFixed(1) + ')"><g class="fl" style="--i:' + k + '">' +
-        '<path d="M-12.5 0H12.5V28L0 41L-12.5 28Z" fill="' + p[0] + '" stroke="#1B1530" stroke-width="2.5" stroke-linejoin="round"/>' +
-        '<text x="0" y="23" text-anchor="middle" font-size="20" font-weight="800" fill="' + p[1] + '">' + c + '</text></g></g>';
-      k++;
-    });
-    host.innerHTML = '<svg viewBox="0 0 ' + W + ' 76" focusable="false">' + flags +
-      '<path d="M' + xl + ' ' + y0 + 'Q' + W / 2 + ' ' + (y0 + 2 * sag) + ' ' + xr + ' ' + y0 + '" fill="none" stroke="#1B1530" stroke-width="2.5" stroke-linecap="round"/>' +
-      '<circle cx="' + xl + '" cy="' + y0 + '" r="4.5" fill="#C9A56E" stroke="#1B1530" stroke-width="2.5"/><circle cx="' + xr + '" cy="' + y0 + '" r="4.5" fill="#C9A56E" stroke="#1B1530" stroke-width="2.5"/></svg>';
-  })();
+  var open = '', warmState = {};
+  function has(id) { return shelved.some(function (s) { return s.id === id; }); }
+  function paintWarm(id) {
+    var box = table.querySelector('.box[data-id="' + id + '"]'), w = warmState[id];
+    if (!box || !box.querySelector('.warm')) return;
+    if (w) box.setAttribute('data-warm', w[0]); else box.removeAttribute('data-warm');
+    box.querySelector('.warm').textContent = w ? w[1] : '';
+  }
+  function take(id, byHand) {
+    if (!has(id)) return;
+    open = id;
+    var a = HUB.byId(id);
+    table.innerHTML = a ? appBox(a) : extBox();
+    HubPreview.mount(table);
+    [].forEach.call(spines.children, function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-id') === id ? 'true' : 'false'); });
+    paintWarm(id);
+    GN.store('gn_last', id);
+    if (byHand) {
+      try { history.replaceState(null, '', '#' + id); } catch (e) {}
+      var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      setTimeout(function () { var go = table.querySelector('.go'); if (go) go.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'nearest' }); }, 250);
+    }
+  }
+  spines.addEventListener('click', function (e) { var b = e.target.closest('.s'); if (b) take(b.getAttribute('data-id'), true); });
+  window.addEventListener('hashchange', function () { take((location.hash || '').slice(1), false); });
+  var first = (location.hash || '').slice(1);
+  if (!has(first)) first = GN.read('gn_last');
+  if (!has(first)) first = has('judgement') ? 'judgement' : shelved[0].id;
+  take(first, false);
 
-  var boxes = [].slice.call(pile.querySelectorAll('.box'));
-  function set(box, on) {
-    box.classList.toggle('open', on);
-    box.querySelector('.spine').setAttribute('aria-expanded', on ? 'true' : 'false');
-    box.querySelector('.lid').inert = !on;
-    var sh = box.querySelector('.shot'); if (sh) sh.tabIndex = on ? 0 : -1;
-  }
-  function openOnly(target) {
-    boxes.forEach(function (b) { set(b, b === target); });
-    try { history.replaceState(null, '', target ? '#' + target.getAttribute('data-id') : location.pathname + location.search); } catch (e) {}
-    if (target) setTimeout(function () { try { target.querySelector('.go').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest' }); } catch (e) {} }, 700);
-  }
-  function openBox() { return pile.querySelector('.box.open'); }
-  function closeAndRefocus() { var b = openBox(); if (!b) return; openOnly(null); b.querySelector('.spine').focus({ preventScroll: true }); }
-  pile.addEventListener('click', function (e) {
-    var sp = e.target.closest('.spine'); if (!sp) return;
-    var box = sp.closest('.box');
-    openOnly(box.classList.contains('open') ? null : box);
+  /* The pass goes on the link only at the moment it is opened, so "copy link" never carries it. */
+  table.addEventListener('click', function (e) {
+    var link = e.target.closest('a[data-door]'), p = GN.on && me && GN.read('gn_pass');
+    if (!link || !p) return;
+    var clean = link.getAttribute('href');
+    link.setAttribute('href', clean + '#pass=' + p);
+    setTimeout(function () { link.setAttribute('href', clean); }, 0);
   });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeAndRefocus(); });
-  window.addEventListener('hashchange', function () {
-    var id = (location.hash || '').slice(1), hit = boxes.filter(function (b) { return b.getAttribute('data-id') === id; })[0];
-    boxes.forEach(function (b) { set(b, b === hit); });
-  });
+
   /* Render free apps sleep after idle. One quiet request each, when the hub opens, wakes them
      so the app is ready by the time a friend taps Start. No data is sent and no reply is read. */
   var lastWarm = 0;
@@ -880,18 +959,106 @@ window.HUB.linkAttrs = function (app) {
     lastWarm = Date.now();
     apps.forEach(function (a) {
       if (a.status !== 'play') return;
-      var box = pile.querySelector('.box[data-id="' + a.id + '"]'); if (!box) return;
-      var note = box.querySelector('.warm');
-      function state(st, text) { box.setAttribute('data-warm', st); note.textContent = text; }
-      state('waking', 'Waking it up…');
+      function state(w) { warmState[a.id] = w; paintWarm(a.id); }
+      state(['waking', 'Waking it up…']);
       fetch(a.url, { mode: 'no-cors', cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer' })
-        .then(function () { state('ready', 'Ready'); }, function () { box.removeAttribute('data-warm'); note.textContent = ''; });
+        .then(function () { state(['ready', 'Ready']); }, function () { state(null); });
     });
   }
   document.addEventListener('visibilitychange', function () { if (!document.hidden && Date.now() - lastWarm > 10 * 60 * 1000) warm(); });
   warm();
-  var h = (location.hash || '').slice(1);
-  boxes.forEach(function (b) { if (b.getAttribute('data-id') === h) setTimeout(function () { openOnly(b); }, /[?&]still/.test(location.search) ? 0 : 600); });
+
+  /* ---------- who is here ---------- */
+  var me = null, waiting = 0, wantBack = '';
+  var G = '<span class="g"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg></span>';
+
+  function paintAccount() {
+    if (!GN.on) return;
+    if (me) {
+      hello.innerHTML = '';
+      chip.innerHTML = '<button type="button" class="me" aria-haspopup="dialog"><span class="av" aria-hidden="true">' + esc(Array.from(me.name)[0] || '?').toUpperCase() + '</span><span class="who">' + esc(me.name) + '</span>' +
+        (waiting ? '<span class="dot" aria-label="' + waiting + ' asking to host">' + waiting + '</span>' : '') + '</button>';
+    } else {
+      chip.innerHTML = '';
+      var to = wantBack && apps.filter(function (a) { return a.door && sameSite(a.url, wantBack); })[0];
+      hello.innerHTML = '<button type="button" class="gsign">' + G + 'Sign in with Google</button><p>' + (to ? 'Sign in to go back to ' + esc(to.name) + '.' : 'Once on this phone, then you can play.') + '</p>';
+    }
+    if (sheet.open) paintSheet();
+  }
+  function paintSheet() {
+    if (!me) { sheet.close(); return; }
+    var host = me.blocked ? '<div class="note"><b>This account is blocked from the games.</b></div>'
+      : me.approved ? '<p class="okline">You have host access 🎉 You can start rooms.</p>'
+      : me.asked ? '<div class="note"><b>Sorry, you don’t have host access yet 🙈</b>Asked ✅ Waiting for Ishan to say yes.</div>'
+      : '<div class="note"><b>Sorry, you don’t have host access yet 🙈</b>Ask Ishan for host access to start a room.<button type="button" class="btn" data-a="ask">Ask for host access</button></div>';
+    sheet.innerHTML = '<div class="sh-hd"><h2>You</h2><button type="button" class="x" data-a="close" aria-label="Close"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div>' +
+      '<form class="field" data-a="name"><label for="pname">Name the games use</label><span><input id="pname" name="pname" maxlength="16" autocomplete="off" value="' + esc(me.name) + '"><button type="submit" class="btn">Save</button></span></form>' +
+      host +
+      (me.admin ? '<a class="btn wide" href="admin.html">Admin: people and log' + (waiting ? ' <span class="count">' + waiting + '</span>' : '') + '</a>' : '') +
+      '<p class="fine">Signed in as ' + esc(me.email || '') + '</p><button type="button" class="link" data-a="out">Sign out</button>';
+  }
+  function keep(m) { me = m; GN.store('gn_me', m ? JSON.stringify(m) : null); paintAccount(); }
+  function failed() { toast('That did not go through. Try again.'); }
+
+  chip.addEventListener('click', function (e) { if (e.target.closest('.me')) { paintSheet(); sheet.showModal(); } });
+  hello.addEventListener('click', function (e) {
+    if (!e.target.closest('.gsign')) return;
+    if (wantBack) try { sessionStorage.setItem('gn_back', wantBack); } catch (x) {}
+    GN.signIn().catch(function () { toast('Couldn’t reach Google sign-in. Try again.'); });
+  });
+  sheet.addEventListener('click', function (e) {
+    if (e.target === sheet) { sheet.close(); return; }   // tap outside
+    var b = e.target.closest('[data-a]'); if (!b) return;
+    var a = b.getAttribute('data-a');
+    if (a === 'close') sheet.close();
+    if (a === 'ask') GN.rpc('gn_ask_host', { p_pass: GN.read('gn_pass') }).then(function (ok) { if (!ok) return failed(); me.asked = true; keep(me); }).catch(failed);
+    if (a === 'out') GN.signOut().then(function () { waiting = 0; sheet.close(); keep(null); toast('Signed out'); }).catch(failed);
+  });
+  sheet.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var n = sheet.querySelector('#pname').value.trim();
+    if (!n) { toast('Write a name first'); return; }
+    GN.rpc('gn_set_name', { p_name: n }).then(function (m) { keep(m); toast('Name saved'); }).catch(failed);
+  });
+
+  /* A game sends people here to sign in, with ?back=<its address>. Only our own games are ever sent a pass. */
+  function sameSite(a, b) { try { return new URL(a).origin === new URL(b).origin; } catch (e) { return false; } }
+  function ours(u) { return u && apps.some(function (a) { return a.door && sameSite(a.url, u); }) ? u : ''; }
+  function goBack() {
+    var p = GN.read('gn_pass');
+    if (!wantBack || !p) return;
+    try { sessionStorage.removeItem('gn_back'); sessionStorage.removeItem('gn_tried'); } catch (e) {}
+    location.replace(wantBack.split('#')[0] + '#pass=' + p);
+  }
+
+  if (GN.on) (function () {
+    var q = new URLSearchParams(location.search), asked = ours(q.get('back')), stored = '', tried = '';
+    try { stored = sessionStorage.getItem('gn_back') || ''; tried = sessionStorage.getItem('gn_tried') || ''; if (asked) sessionStorage.setItem('gn_back', asked); } catch (e) {}
+    wantBack = asked || ours(stored);
+    var fail = q.get('error_description') || q.get('error');
+    if (q.get('back') || fail) try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) {}
+    if (fail) toast('Sign-in did not finish. Try again.');
+    try { me = JSON.parse(GN.read('gn_me') || 'null'); } catch (e) { me = null; }
+    paintAccount();
+    GN.session().then(function (s) {
+      if (!s) {
+        keep(null);
+        // sent here by a game: go straight to Google, but only once, so Back does not loop
+        if (asked && tried !== asked) { try { sessionStorage.setItem('gn_tried', asked); } catch (e) {} return GN.signIn(); }
+        return;
+      }
+      return GN.rpc('gn_me').then(function (m) {
+        keep(m);
+        return GN.pass(s.user.id).then(function () {
+          goBack();
+          if (m.admin) GN.rpc('gn_admin_people').then(function (list) {
+            waiting = list.filter(function (p) { return p.asked && !p.approved && !p.blocked; }).length;
+            paintAccount();
+          }).catch(function () {});
+        });
+      });
+    }).catch(function () { toast('Couldn’t reach sign-in. The games still open.'); });
+  })();
 })();
 </script>
 </body></html>

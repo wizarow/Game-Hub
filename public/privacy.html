@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#C9BFF0">
+<title>Games night privacy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;600;700;800&display=swap">
+<style>
+/* The hub's own voice: wall, ink and the controls shared by the hub and its admin page. */
+:root{
+  --wall:#C9BFF0;--ink:#1B1530;--ink-soft:#40356B;--paper:#F7F5FC;
+  --ply:#E6C99B;--ply-lo:#C9A56E;--tape:#EFD98A;--tape-ink:#3A2F10;
+  --ease:cubic-bezier(.16,1,.3,1);
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;min-height:100dvh;overflow-x:hidden;color:var(--ink);font-family:'Schibsted Grotesk',system-ui,sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;
+  background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,0) 40%),var(--wall)}
+::selection{background:var(--ink);color:var(--wall)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+input{caret-color:var(--ink)}
+a{color:inherit}
+
+.stage{max-width:520px;margin:0 auto;padding:max(20px,env(safe-area-inset-top)) 18px max(16px,env(safe-area-inset-bottom))}
+@media (max-width:379px){.stage{padding-left:12px;padding-right:12px}}
+.head{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px}
+h1{margin:0;font-weight:800;font-size:clamp(1.75rem,8vw,2.25rem);line-height:1;letter-spacing:-.03em;white-space:nowrap}
+.by{margin:22px 0 0;font-size:.6875rem;letter-spacing:.05em;color:var(--ink-soft);font-weight:600}
+
+/* name chip */
+.me{position:relative;display:flex;align-items:center;gap:8px;min-width:0;max-width:44vw;min-height:44px;padding:5px 14px 5px 5px;border:0;border-radius:99px;background:var(--paper);font-weight:700;font-size:.9375rem;box-shadow:0 1px 2px rgba(27,21,48,.25)}
+.me .who{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.av{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--paper);font-weight:800}
+.dot,.count{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 5px;border-radius:99px;background:#C2281C;color:#fff;font-size:.75rem;font-weight:800}
+.me .dot{position:absolute;top:-5px;right:-3px}
+
+/* signed out */
+.gsign{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:54px;margin-top:16px;border:0;border-radius:14px;background:var(--ink);color:var(--paper);font-weight:700;font-size:1.0625rem;box-shadow:0 8px 16px rgba(27,21,48,.22)}
+.gsign .g{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#fff}
+.hello p{margin:8px 0 0;text-align:center;font-size:.875rem;font-weight:600;color:var(--ink-soft)}
+
+/* buttons and fields */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border:2px solid var(--ink);border-radius:12px;background:var(--ink);color:var(--paper);font-weight:700;font-size:.9375rem;text-decoration:none;white-space:nowrap}
+.btn.quiet{background:transparent;color:var(--ink)}
+.btn.wide{display:flex;width:100%;margin-top:16px}
+.btn[aria-pressed=false]{background:transparent;color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:default}
+.link{display:block;min-height:44px;margin:0 auto;padding:0 12px;border:0;background:none;font-weight:700;font-size:.9375rem;text-decoration:underline;text-underline-offset:3px}
+
+/* profile sheet */
+.sheet{width:min(100%,480px);max-width:100%;max-height:88dvh;margin:auto auto 0;padding:18px 20px max(20px,env(safe-area-inset-bottom));border:0;border-radius:18px 18px 0 0;background:var(--paper);color:var(--ink);box-shadow:0 -12px 34px rgba(27,21,48,.32)}
+.sheet[open]{animation:rise .4s var(--ease)}
+@keyframes rise{from{transform:translateY(40px);opacity:0}}
+.sheet::backdrop{background:rgba(27,21,48,.45)}
+@media (min-width:600px){.sheet{margin:auto;border-radius:18px}}
+.sh-hd{display:flex;align-items:center;justify-content:space-between}
+.sh-hd h2{margin:0;font-size:1.375rem;font-weight:800}
+.x{display:grid;place-items:center;width:44px;height:44px;margin-right:-10px;border:0;border-radius:50%;background:none}
+.field{margin-top:8px}
+.field label{display:block;margin-bottom:6px;font-size:.875rem;font-weight:700}
+.field span{display:flex;gap:8px}
+.field input{flex:1;min-width:0;min-height:44px;padding:0 12px;border:2px solid var(--ink);border-radius:12px;background:#fff;font-weight:700;font-size:1rem}
+.note{margin-top:18px;padding:14px 16px;background:var(--tape);color:var(--tape-ink);border-radius:3px;transform:rotate(-.6deg);box-shadow:0 1px 3px rgba(27,21,48,.3);font-weight:600;font-size:.9375rem;line-height:1.4}
+.note b{display:block;margin-bottom:2px;font-size:1.0625rem}
+.note .btn{display:flex;width:100%;margin-top:10px}
+.okline{margin:18px 0 0;font-weight:700}
+.fine{margin:18px 0 0;text-align:center;font-size:.8125rem;font-weight:500;color:var(--ink-soft);overflow-wrap:anywhere}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));z-index:20;width:max-content;max-width:calc(100% - 32px);padding:11px 16px;border-radius:12px;background:var(--ink);color:var(--paper);font-weight:600;font-size:.9375rem;line-height:1.3;text-align:center;opacity:0;transform:translate(-50%,8px);pointer-events:none;transition:opacity .25s ease,transform .35s var(--ease)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media (prefers-reduced-motion:reduce){.sheet[open],.toast{animation:none!important;transition:none!important}}
+
+</style>
+<style>
+.doc{margin-top:18px;padding:4px 20px 20px;border-radius:12px;background:var(--paper);font-weight:500;line-height:1.55;box-shadow:0 1px 2px rgba(27,21,48,.3),0 8px 14px rgba(27,21,48,.14)}
+.doc h2{margin:20px 0 6px;font-size:1.0625rem;font-weight:800;line-height:1.3}
+.doc p{margin:0 0 8px}
+.doc ul{margin:0;padding-left:20px}
+.doc li{margin-bottom:6px}
+.head .btn{min-height:40px;padding:0 14px}
+</style>
+</head>
+<body>
+<main class="stage">
+  <header class="head"><h1>Privacy</h1><a class="btn quiet" href="./">Games night</a></header>
+  <div class="doc">
+    <h2>What this is</h2>
+    <p>Games night is a small page for playing games with friends. Ishan runs it. You sign in with Google so the games know who is playing and strangers can be kept out.</p>
+
+    <h2>What is collected</h2>
+    <ul>
+      <li>From Google when you sign in: your name and email address. Google also sends a link to your profile picture, which is stored with your sign-in but never shown.</li>
+      <li>The name you choose for the games.</li>
+      <li>When you were last seen, when you start, join or watch a room (game, room code and time), and any request to host.</li>
+      <li>If you join as a guest without signing in, the name you typed.</li>
+    </ul>
+
+    <h2>What it is used for</h2>
+    <p>Only to sign you in, show your name at the table, decide who can start or join rooms, and keep a log of who played.</p>
+
+    <h2>Who can see it</h2>
+    <p>Ishan sees the list of people and the log. Other players see your game name. Nothing is sold, used for advertising or passed on to anyone else.</p>
+
+    <h2>Where it is kept</h2>
+    <p>Sign-in and the list are held by Supabase, and the games run on Render. Your phone keeps you signed in until you sign out. The pages load fonts from Google Fonts and sign-in code from jsDelivr, which see your IP address as any website does.</p>
+
+    <h2>How long, and removing it</h2>
+    <p>Log entries are cleared after about 180 days. Your account stays until you ask Ishan to remove it. Older log entries keep the name until they are cleared.</p>
+
+    <h2>House rules</h2>
+    <p>Be kind to each other. Access can be removed at any time. This is a free hobby project with no guarantees.</p>
+
+    <p><small>Last updated 25 December 2026.</small></p>
+  </div>
+</main>
+</body></html>
