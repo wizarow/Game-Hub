@@ -3,9 +3,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#C9BFF0">
-<title>Game night</title>
+<title>Games night</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Courier+Prime:wght@400;700&family=Big+Shoulders:wght@800;900&family=Bricolage+Grotesque:wght@600;800&family=Hanken+Grotesk:wght@500;600;700&family=Hind:wght@400;500;600&family=Kalam:wght@400;700&family=Schibsted+Grotesk:wght@500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Courier+Prime:wght@400;700&family=Big+Shoulders:wght@800;900&family=Bricolage+Grotesque:wght@600;800&family=Hanken+Grotesk:wght@500;600;700&family=Fredoka:wght@500;600;700&family=Gochi+Hand&family=Hind:wght@400;500;600&family=Kalam:wght@400;700&family=Special+Elite&family=Archivo+Narrow:wght@400;700&family=Alfa+Slab+One&family=Schibsted+Grotesk:wght@500;600;700;800&display=swap">
 <style>
 /* Phone-screen previews of the three apps, redrawn from each app's own design.
    Each is authored at 390 x 600 and scaled to fit by previews.js (sets --s). */
@@ -112,6 +112,60 @@
 .pv-secret-kale .k-fld span{letter-spacing:.2em}
 .pv-secret-kale .k-gh{width:132px;height:58px;border:3px solid #EAF0FF;display:flex;align-items:center;justify-content:center;font-size:30px}
 
+/* ---------- Herd Mentality: the fridge door ---------- */
+.pv-herd-mentality .pv-in{background:#d8ebe4;color:#223a36;font-family:'Fredoka',system-ui,sans-serif;padding:34px 17px 0;text-align:center}
+.pv-herd-mentality .h-letters{display:flex;justify-content:center;gap:8px}
+.pv-herd-mentality .h-letters i{width:58px;height:60px;border-radius:12px;background:var(--c);color:#fff;font-style:normal;font-weight:600;font-size:42px;line-height:60px;transform:rotate(var(--r));box-shadow:inset 0 -4px 0 rgba(0,0,0,.18),0 4px 8px rgba(10,30,26,.3)}
+.pv-herd-mentality .h-word{font-family:'Gochi Hand','Comic Sans MS',cursive;font-size:74px;line-height:.95;margin-top:2px}
+.pv-herd-mentality .h-herd{display:flex;justify-content:center;align-items:flex-end;margin-top:6px}
+.pv-herd-mentality .h-herd svg{filter:drop-shadow(0 3px 3px rgba(10,30,26,.22))}
+.pv-herd-mentality .t1{transform:rotate(-8deg)}.pv-herd-mentality .t2{transform:rotate(8deg)}.pv-herd-mentality .t3{transform:rotate(14deg)}
+.pv-herd-mentality .h-stray{position:relative;margin-left:22px}
+.pv-herd-mentality .h-stray em{position:absolute;top:-18px;right:-4px;font:400 21px 'Gochi Hand',cursive;font-style:normal}
+.pv-herd-mentality .h-grass{position:relative;width:100%;height:16px;margin-top:-16px}
+.pv-herd-mentality .h-say{font-size:17px;line-height:1.3;margin-top:14px}
+.pv-herd-mentality .h-note{position:relative;margin-top:26px;padding:14px 16px;background:#fffdf6;border-radius:4px;box-shadow:0 4px 10px rgba(10,30,26,.18);text-align:left}
+.pv-herd-mentality .h-note.y{background:#ffe98a;margin-top:30px}
+.pv-herd-mentality .h-note b{position:absolute;top:-11px;left:calc(50% - 12px);width:24px;height:24px;border-radius:50%;background:#2f7fd1;box-shadow:inset 0 -3px 0 rgba(0,0,0,.2),0 3px 5px rgba(0,0,0,.25)}
+.pv-herd-mentality .h-note.y b{background:#1e8c5a}
+.pv-herd-mentality .h-note small{display:block;font-size:14px}
+.pv-herd-mentality .h-note>span{display:block;border-bottom:2px solid #223a36;font:400 30px 'Gochi Hand',cursive;color:rgba(63,92,85,.7)}
+.pv-herd-mentality .h-go{margin-top:16px;height:54px;border-radius:40px;background:#223a36;color:#fff;font-weight:600;font-size:19px;line-height:54px}
+.pv-herd-mentality .h-row{display:flex;gap:10px;align-items:center}
+.pv-herd-mentality .h-row span{flex:1;text-align:center;border-bottom:2px solid #223a36;font:400 30px 'Gochi Hand',cursive;letter-spacing:.08em;color:rgba(63,92,85,.7)}
+.pv-herd-mentality .h-row u{width:96px;height:50px;border-radius:40px;background:#223a36;color:#fff;text-decoration:none;text-align:center;font-weight:600;font-size:18px;line-height:50px}
+
+/* ---------- Just One: the telegram office ---------- */
+.pv-just-one .pv-in{background:#f1d36b;color:#1d1a12;font-family:'Archivo Narrow','Arial Narrow',sans-serif;padding:16px 17px 0}
+.pv-just-one .t-title{display:flex;flex-direction:column;align-items:flex-start;gap:4px;font:64px/1 'Special Elite','Courier New',monospace}
+.pv-just-one .t-title span{background:#fbf8ec;padding:6px 11px 0;box-shadow:0 2px 5px rgba(60,40,0,.4);transform:rotate(-3deg)}
+.pv-just-one .t-title span+span{background:#c02a1d;color:#fff;margin-left:61px;transform:rotate(2deg)}
+.pv-just-one .t-hero{display:flex;justify-content:space-between;align-items:center;margin-top:-8px;position:relative;z-index:1}
+.pv-just-one .t-pm{color:#c02a1d;transform:rotate(-14deg);opacity:.9}
+.pv-just-one .t-scene{width:100%;height:auto;margin-top:-22px}
+.pv-just-one .t-say{margin-top:6px;text-align:center;font:17px/1.3 'Special Elite','Courier New',monospace}
+.pv-just-one .t-fld{height:64px;margin-top:22px;padding:6px 12px 0;background:#fbf8ec;border-bottom:2px dotted #1d1a12;box-shadow:0 1px 3px rgba(60,40,0,.3);font-size:12px}
+.pv-just-one .t-go{height:52px;margin-top:10px;background:#c02a1d;color:#fff;font-weight:700;font-size:18px;line-height:52px;text-align:center}
+.pv-just-one .t-join{display:flex;gap:8px}
+.pv-just-one .t-join .t-fld{flex:1;margin-top:10px}
+.pv-just-one .t-gh{width:96px;height:64px;margin-top:10px;border:2px solid #1d1a12;font-weight:700;font-size:18px;line-height:60px;text-align:center}
+
+/* ---------- Two Rooms and a Boom: the slab-serif party box ---------- */
+.pv-two-rooms .pv-in{background:#163f3a;color:#f4e6c4;font-family:'Archivo',system-ui,sans-serif;padding:18px 17px 0;text-align:center}
+.pv-two-rooms .r-hero{display:flex;align-items:flex-end;justify-content:center;height:150px;padding:6px 4px 0;background:#e9a825;border:3px solid #2a1a12;border-radius:10px;box-shadow:inset 0 0 0 4px #e9a825,inset 0 0 0 6px #2a1a12;overflow:hidden}
+.pv-two-rooms .r-man{width:104px;height:104px}
+.pv-two-rooms .r-keg{width:78px;height:78px;margin:0 -2px}
+.pv-two-rooms .r-h{margin-top:12px;color:#ffc94a;font:40px/1.08 'Alfa Slab One',Rockwell,serif}
+.pv-two-rooms .r-say{margin-top:9px;font-size:16px}
+.pv-two-rooms .r-seg{display:flex;margin-top:22px;height:50px;background:#f4e6c4;color:#2a1a12;border:2.5px solid #2a1a12;border-radius:6px;overflow:hidden;font:16px/45px 'Alfa Slab One',Rockwell,serif}
+.pv-two-rooms .r-seg span{flex:1}
+.pv-two-rooms .r-seg span:first-child{background:#2a1a12;color:#f4e6c4}
+.pv-two-rooms .r-fld{height:50px;margin-top:10px;padding:0 13px;background:#f4e6c4;color:#6d6253;border:2.5px solid #2a1a12;border-radius:6px;font-size:18px;line-height:45px;text-align:left}
+.pv-two-rooms .r-go{height:50px;margin-top:40px;background:#d8402c;color:#fff3d8;border:2.5px solid #2a1a12;border-radius:6px;font:18px/45px 'Alfa Slab One',Rockwell,serif}
+.pv-two-rooms .r-join{display:flex;gap:8px}
+.pv-two-rooms .r-join .r-fld{flex:1;text-align:center}
+.pv-two-rooms .r-gh{width:104px;height:50px;margin-top:10px;background:#f4e6c4;color:#2a1a12;border:2.5px solid #2a1a12;border-radius:6px;font:18px/45px 'Alfa Slab One',Rockwell,serif}
+
 @media (prefers-reduced-motion:reduce){.pv-acquire .a-dots i{animation:none}}
 
 /* screenshots: ?still freezes motion */
@@ -192,6 +246,29 @@ h1{margin:0;font-weight:800;font-size:clamp(2.35rem,10.4vw,3.6rem);line-height:.
 .mt .d{background:linear-gradient(#2A66E0,#1F4FB8)}
 .mt .r{background:linear-gradient(#CF2D43,#B3213A);justify-content:flex-end}
 .mt b{position:absolute;left:50%;top:50%;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;background:#F5C542;color:#060C22;border:2.5px solid #060C22;font:900 15px/19px 'Big Shoulders',Impact,sans-serif;text-align:center}
+.box[data-id=herd-mentality]{--bg:#d8ebe4;--fg:#223a36;--rim:#6fae5c;--chipbg:#223a36;--chipfg:#FFFFFF}
+.box[data-id=herd-mentality] .spine{padding-bottom:20px}
+.box[data-id=herd-mentality] .kind{position:relative}
+.spine .h-grass{position:absolute;left:0;right:0;bottom:0;width:100%;height:14px;pointer-events:none}
+.t-herd{display:block}
+.t-herd .tiles{display:flex;gap:4px}
+.t-herd .tiles i{width:31px;height:34px;border-radius:8px;background:var(--c);color:#fff;font:600 23px/34px 'Fredoka',system-ui,sans-serif;font-style:normal;text-align:center;transform:rotate(var(--r));box-shadow:inset 0 -3px 0 rgba(0,0,0,.18),0 2px 4px rgba(10,30,26,.3)}
+.t-herd b{display:block;margin-top:3px;font:400 2.15rem/1 'Gochi Hand','Comic Sans MS',cursive}
+.moo{flex:none;transform:rotate(7deg);filter:drop-shadow(0 3px 3px rgba(10,30,26,.22))}
+.box[data-id=just-one]{--bg:#f1d36b;--fg:#1d1a12;--rim:#c02a1d;--chipbg:#c02a1d;--chipfg:#FFFFFF}
+.box[data-id=just-one] .spine{padding-bottom:22px}
+.box[data-id=just-one] .kind{position:relative}
+.spine .t-hill{position:absolute;left:0;right:0;bottom:0;width:100%;height:14px;pointer-events:none}
+.t-one{display:flex;flex-direction:column;align-items:flex-start;gap:3px;font:2rem/1 'Special Elite','Courier New',monospace;text-transform:uppercase}
+.t-one span{background:#fbf8ec;padding:.18rem .45rem 0;box-shadow:0 2px 4px rgba(60,40,0,.4);transform:rotate(-3deg)}
+.t-one span+span{background:#c02a1d;color:#fff;margin-left:1.9rem;transform:rotate(2deg)}
+.bird{flex:none}
+.box[data-id=two-rooms]{--bg:#163f3a;--fg:#f4e6c4;--rim:#e9a825;--chipbg:#c93723;--chipfg:#fff3d8}
+.t-two{display:flex;flex-direction:column;color:#ffc94a;font:1.6rem/1.12 'Alfa Slab One',Rockwell,serif;white-space:nowrap}
+.tbox{flex:none;display:grid;place-items:center;width:74px;height:66px;background:#e9a825;border:2px solid #2a1a12;border-radius:8px;box-shadow:inset 0 0 0 3px #e9a825,inset 0 0 0 4.5px #2a1a12}
+.tbox svg{width:48px;height:48px}
+@media (max-width:379px){.t-two{font-size:1.35rem}.tbox{width:58px;height:54px}.tbox svg{width:38px;height:38px}}
+.kind .nb{white-space:nowrap}
 .box[data-id=judgement] .spine{background-image:repeating-linear-gradient(to bottom,transparent 0 27px,rgba(31,58,154,.17) 27px 28px);background-position:0 12px}
 .box[data-id=judgement] .spine::before{content:'';position:absolute;left:12px;top:0;bottom:0;width:2px;background:rgba(194,40,28,.5)}
 .t-acq{font-family:'Big Shoulders',Impact,sans-serif;font-weight:900;font-size:clamp(2.7rem,14.5vw,3.6rem);line-height:.82;text-transform:uppercase;letter-spacing:-.005em}
@@ -207,6 +284,7 @@ h1{margin:0;font-weight:800;font-size:clamp(2.35rem,10.4vw,3.6rem);line-height:.
 .org .r{border-color:#B83600}
 .org .row{display:flex;gap:3px}
 .org .row i{width:19px}
+@media (max-width:379px){.t-ass{font-size:1.5rem}.org{width:54px}.org i{width:40px}.org .row i{width:16px}}
 .deco{position:relative;z-index:0;margin-left:auto}
 
 /* the lid: pulled out to show the game */
@@ -220,6 +298,9 @@ h1{margin:0;font-weight:800;font-size:clamp(2.35rem,10.4vw,3.6rem);line-height:.
 .shot:hover{box-shadow:0 0 0 3px var(--fg)}
 .box[data-id=asshole] .shot .pv{aspect-ratio:330/270}
 .box[data-id=secret-kale] .shot .pv{aspect-ratio:330/310}
+.box[data-id=herd-mentality] .shot .pv{aspect-ratio:330/264}
+.box[data-id=just-one] .shot .pv{aspect-ratio:330/316}
+.box[data-id=two-rooms] .shot .pv{aspect-ratio:330/316}
 .txt p{margin:0;font-size:1.1875rem;line-height:1.35;font-weight:600;max-width:34ch}
 .txt .meta{margin-top:6px;font-size:.9375rem;font-weight:500;opacity:.8}
 .go{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:58px;margin-top:16px;padding:0 1.25rem 0 1.4rem;border-radius:14px;background:var(--chipbg);color:var(--chipfg);text-decoration:none;font-weight:700;font-size:1.1875rem;transition:transform .25s var(--ease)}
@@ -248,8 +329,8 @@ h1{margin:0;font-weight:800;font-size:clamp(2.35rem,10.4vw,3.6rem);line-height:.
 .ext-line{display:block;margin-top:2px;font-size:.875rem;line-height:1.3;font-weight:500;opacity:.82}
 .ext-n{display:inline-flex;align-items:center;justify-content:center;min-width:48px;height:30px;padding:0 10px;border:2px solid currentColor;border-radius:99px;font-weight:700;font-size:.875rem;white-space:nowrap}
 
-@media (max-width:359px){.dots,.org,.mt,.gs{display:none}}
-@media (min-width:600px){.t-ext{font-size:3.2rem}.gs{gap:5px;height:62px}.gs i{width:12px;height:calc(var(--h)*1.25)}.t-kal span{font-size:1.8rem}.t-kal b{font-size:4.6rem}.mt{width:92px;height:42px}.mt i{font-size:20px}.mt b{width:30px;height:30px;margin:-15px 0 0 -15px;font-size:19px;line-height:24px}.dots{grid-template-columns:repeat(3,18px);gap:5px}.dots i{width:18px;height:18px}.t-acq{font-size:4.6rem}.t-jud{font-size:3.1rem}.t-ass{font-size:2.3rem}.spine{min-height:150px;padding:20px 20px 14px 26px}.org{width:84px}.org i{width:58px;height:11px}.org .row i{width:25px}}
+@media (max-width:359px){.dots,.org,.mt,.gs,.moo,.bird,.tbox{display:none}}
+@media (min-width:600px){.t-one{font-size:2.7rem}.bird{width:112px;height:95px}.t-two{font-size:2.6rem}.tbox{width:108px;height:94px}.tbox svg{width:70px;height:70px}.t-herd .tiles i{width:42px;height:46px;font-size:31px;line-height:46px}.t-herd b{font-size:2.9rem}.moo{width:88px;height:88px}.t-ext{font-size:3.2rem}.gs{gap:5px;height:62px}.gs i{width:12px;height:calc(var(--h)*1.25)}.t-kal span{font-size:1.8rem}.t-kal b{font-size:4.6rem}.mt{width:92px;height:42px}.mt i{font-size:20px}.mt b{width:30px;height:30px;margin:-15px 0 0 -15px;font-size:19px;line-height:24px}.dots{grid-template-columns:repeat(3,18px);gap:5px}.dots i{width:18px;height:18px}.t-acq{font-size:4.6rem}.t-jud{font-size:3.1rem}.t-ass{font-size:2.3rem}.spine{min-height:150px;padding:20px 20px 14px 26px}.org{width:84px}.org i{width:58px;height:11px}.org .row i{width:25px}}
 @media (min-width:960px){
   .stage{grid-template-columns:minmax(300px,5fr) minmax(0,7fr);grid-template-areas:"head pile" "by by";grid-template-rows:1fr auto;column-gap:56px;padding:56px 40px 24px}
   .head{align-self:start;margin-top:12px;position:sticky;top:56px}
@@ -260,6 +341,9 @@ h1{margin:0;font-weight:800;font-size:clamp(2.35rem,10.4vw,3.6rem);line-height:.
   .shot .pv{aspect-ratio:300/260}
   .box[data-id=asshole] .shot .pv{aspect-ratio:300/245}
   .box[data-id=secret-kale] .shot .pv{aspect-ratio:300/282}
+  .box[data-id=herd-mentality] .shot .pv{aspect-ratio:300/240}
+  .box[data-id=just-one] .shot .pv{aspect-ratio:300/288}
+  .box[data-id=two-rooms] .shot .pv{aspect-ratio:300/288}
   .lid-pad.noshot{grid-template-columns:1fr}
   .ext-list{display:grid;grid-template-columns:1fr 1fr;column-gap:28px}
 }
@@ -286,7 +370,7 @@ h1{margin:0;font-weight:800;font-size:clamp(2.35rem,10.4vw,3.6rem);line-height:.
 /* Adding an app: copy one entry below. A new app gets a readable default box.
    Optional per-app colours: palette: { bg, fg, rim, chipbg, chipfg }. With no matching preview in previews.js the lid shows text only. */
 window.HUB = {
-  title: 'Game night',
+  title: 'Games night',
   /* The pennants over the pile spell the title. To spell something else, add  banner: 'Your words',  here. */
   byline: 'Ishan Atul’s Render',
   newTab: true,
@@ -298,10 +382,10 @@ window.HUB = {
       name: 'Acquire',
       line: 'Hidden items. Anonymous writers. Catch them all.',
       kind: 'Word game',
-      who: '2 to 20 players',
-      count: '2–20',
+      who: '5 to 12 players',
+      count: '5–12',
       status: 'play',
-      cta: 'Start a room',
+      cta: 'Open the app',
       url: 'https://acquire-miba.onrender.com'
     },
     {
@@ -309,10 +393,10 @@ window.HUB = {
       name: 'Judgement',
       line: 'Call it. Make it. Win it.',
       kind: 'Card game',
-      who: '3 to 8 players',
-      count: '3–8',
+      who: '1 to 8 players',
+      count: '1–8',
       status: 'play',
-      cta: 'Take a seat',
+      cta: 'Open the app',
       url: 'https://judgement-8vez.onrender.com'
     },
     {
@@ -320,10 +404,10 @@ window.HUB = {
       name: 'Asshole',
       line: 'Everyone reports upward. The Asshole reports to everyone.',
       kind: 'Card game',
-      who: '3 or more players',
-      count: '3+',
+      who: '1 to 12 players',
+      count: '1–12',
       status: 'play',
-      cta: 'Start a table',
+      cta: 'Open the app',
       url: 'https://asshole.onrender.com'
     },
     {
@@ -334,8 +418,41 @@ window.HUB = {
       who: '5 to 10 players, bots fill empty seats',
       count: '5–10',
       status: 'play',
-      cta: 'Start a table',
+      cta: 'Open the app',
       url: 'https://secret-kale.onrender.com'
+    },
+    {
+      id: 'herd-mentality',
+      name: 'Herd Mentality',
+      line: 'Match the biggest herd. Dodge the Pink Cow.',
+      kind: 'Party game',
+      who: '6 to 20 players',
+      count: '6–20',
+      status: 'play',
+      cta: 'Open the app',
+      url: 'https://herd-mentality-9brl.onrender.com'
+    },
+    {
+      id: 'just-one',
+      name: 'Just One',
+      line: 'One-word clues. Matching ones cancel out.',
+      kind: 'Word game',
+      who: '3 to 20 players',
+      count: '3–20',
+      status: 'play',
+      cta: 'Open the app',
+      url: 'https://just-one-v4r3.onrender.com'
+    },
+    {
+      id: 'two-rooms',
+      name: 'Two Rooms and a Boom',
+      line: 'Two teams, two rooms. Keep the Bomber from the President.',
+      kind: 'Hidden-role game',
+      who: '6 to 30 players',
+      count: '6–30',
+      status: 'play',
+      cta: 'Open the app',
+      url: 'https://two-rooms-and-a-boom-lce9.onrender.com'
     }
   ],
   /* A link to someone else's site, with a few of its games listed under it. Not apps of yours:
@@ -391,7 +508,87 @@ window.HUB.linkAttrs = function (app) {
     return card(cs[0], cs[1], cs[2], 'transform:translateX(' + k * 46 + 'px) rotate(' + k * 9 + 'deg);z-index:' + i);
   }).join('');
 
+  /* Herd Mentality's own cow art, used by its preview and its box spine */
+  function cow(size, face, mood, cls) {
+    var ink = '#223a36';
+    function dot(x, y) { return '<circle cx="' + x + '" cy="' + y + '" r="4.5" fill="' + ink + '"/>'; }
+    function ln(d) { return '<path d="' + d + '" fill="none" stroke="' + ink + '" stroke-width="3.5" stroke-linecap="round"/>'; }
+    var eyes = { happy: dot(38, 45) + dot(62, 45), wink: dot(38, 45) + ln('M57 46q5-6 10 0'), sad: dot(38, 48) + dot(62, 48) + ln('M31 39l12-5M69 39l-12-5') }[mood || 'happy'];
+    var patch = face === '#fffdf6' ? '<path d="M58 24c14 0 21 10 18 22-10 4-22-6-18-22z" fill="' + ink + '"/>' : '';
+    return '<svg class="' + (cls || '') + '" width="' + size + '" height="' + size + '" viewBox="0 0 100 100" aria-hidden="true">' +
+      '<path d="M31 24q-10-6-7-17q4 9 15 10zM69 24q10-6 7-17q-4 9-15 10z" fill="#e9c46a" stroke="' + ink + '" stroke-width="3" stroke-linejoin="round"/>' +
+      '<g fill="' + face + '" stroke="' + ink + '" stroke-width="3"><ellipse cx="14" cy="38" rx="13" ry="8" transform="rotate(20 14 38)"/><ellipse cx="86" cy="38" rx="13" ry="8" transform="rotate(-20 86 38)"/><path d="M50 17c23 0 30 15 28 34c-2 24-12 40-28 40S24 75 22 51C20 32 27 17 50 17z"/></g>' + patch + eyes +
+      '<ellipse cx="50" cy="73" rx="24" ry="17" fill="#f59ac0" stroke="' + ink + '" stroke-width="3"/><ellipse cx="42" cy="72" rx="3.5" ry="5" fill="' + ink + '"/><ellipse cx="58" cy="72" rx="3.5" ry="5" fill="' + ink + '"/></svg>';
+  }
+  var grass = (function () {
+    var d = 'M0 16';
+    for (var x = 0; x < 300; x += 20) d += ' L' + (x + 6) + ' 3 L' + (x + 10) + ' 12 L' + (x + 15) + ' 1 L' + (x + 20) + ' 16';
+    return '<svg class="h-grass" viewBox="0 0 300 16" preserveAspectRatio="none" aria-hidden="true"><path fill="#6fae5c" d="' + d + 'Z"/></svg>';
+  })();
+  var herdLetters = 'HERD'.split('').map(function (c, i) {
+    return '<i style="--c:' + ['#e4483f', '#2f7fd1', '#1e8c5a', '#f2a007'][i] + ';--r:' + [-6, 4, -3, 7][i] + 'deg">' + c + '</i>';
+  }).join('');
+
+  /* Just One's own art: the pigeon postman, postmark and telegraph scene */
+  function pigeon(w, letter, wink, cls) {
+    var ink = '#1d1a12', paper = '#fbf8ec', red = '#c02a1d';
+    var eye = wink ? '<path d="M121 51q7-8 14 0" fill="none" stroke="' + ink + '" stroke-width="3.5" stroke-linecap="round"/>' : '<circle cx="128" cy="50" r="7" fill="#fff"/><circle cx="130" cy="51" r="4" fill="' + ink + '"/>';
+    var env = letter ? '<g transform="rotate(12 158 82)"><rect x="142" y="68" width="42" height="28" rx="2" fill="' + paper + '" stroke="' + ink + '" stroke-width="3"/><path d="M142 70l21 15 21-15" fill="none" stroke="' + ink + '" stroke-width="3"/><circle cx="163" cy="86" r="4.5" fill="' + red + '"/></g>' : '';
+    return '<svg class="' + (cls || '') + '" width="' + w + '" height="' + Math.round(w * .85) + '" viewBox="0 0 200 170" aria-hidden="true"><g stroke="' + ink + '" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">' +
+      '<path d="M45 96L6 78l8 22-10 8 14 6-4 14 46-6z" fill="#6f87a3"/><path d="M84 134v22m-10 2h20M112 134v22m-10 2h20" fill="none" stroke="#d96a2b" stroke-width="5"/>' +
+      '<path d="M36 104c4-34 40-40 66-38 4-30 18-44 38-42 22 2 32 22 26 42-4 14-2 24-4 36-6 24-30 36-62 36-38 0-66-10-64-34z" fill="#a9bdd3"/>' +
+      '<path d="M58 92c22-14 56-8 62 8-10 24-48 30-74 10z" fill="#6f87a3"/><path d="M68 106q18 8 36 2M62 97q22 8 46 3" fill="none" stroke-width="3"/>' +
+      '<path d="M104 68c16 10 40 12 58 2" fill="none" stroke="#3f9a78" stroke-width="7"/><path d="M164 52l24 8-24 10z" fill="#f08c2e"/>' +
+      '<path d="M110 34c-2-26 50-32 54-4z" fill="' + red + '"/><path d="M106 33c18 6 42 6 62-2 6 8-2 12-8 11-18 1-36 0-54-9z" fill="' + ink + '"/></g>' +
+      '<circle cx="137" cy="20" r="5" fill="#f1d36b"/>' + eye + '<circle cx="142" cy="66" r="5" fill="#f4a0a0" opacity=".8"/>' + env + '</svg>';
+  }
+  var postmark = '<svg class="t-pm" width="102" height="62" viewBox="0 0 158 96" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3"><circle cx="48" cy="48" r="44"/><circle cx="48" cy="48" r="32" stroke-width="1.5"/>' +
+    [36, 48, 60].map(function (y) { return '<path d="M92 ' + y + 'q10-7 20 0t20 0 20 0"/>'; }).join('') +
+    '</g><text x="48" y="55" text-anchor="middle" font-family="Special Elite, Courier New" font-size="20" fill="currentColor">STOP</text></svg>';
+  var scene = '<svg class="t-scene" viewBox="0 0 300 100" aria-hidden="true"><g fill="none" stroke="#1d1a12" stroke-width="3" stroke-linecap="round">' +
+    [26, 274].map(function (x) { return '<path d="M' + x + ' 92V22M' + (x - 12) + ' 28h24M' + (x - 9) + ' 38h18"/>'; }).join('') +
+    '<path d="M14 28Q150 62 262 28M38 28Q160 54 286 28" stroke-width="1.8"/></g><path d="M0 92Q70 72 150 90T300 84V100H0z" fill="#8fae5a" stroke="#1d1a12" stroke-width="2.5"/></svg>';
+  var hill = '<svg class="t-hill" viewBox="0 0 300 16" preserveAspectRatio="none" aria-hidden="true"><path d="M0 11Q70 -3 150 9T300 5V18H0z" fill="#8fae5a" stroke="#1d1a12" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>';
+
+  /* Two Rooms and a Boom's own cast: the President, the Bomber and the lit bomb */
+  function trSvg(inner, cls) {
+    return '<svg class="' + cls + '" viewBox="0 0 120 120" overflow="visible" aria-hidden="true" stroke="#2a1a12" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">' + inner + '</svg>';
+  }
+  function trPerson(coat, face, extra) {
+    return '<path d="M18 118q4-36 42-36t42 36z" fill="' + coat + '"/><path d="M50 84l10 16 10-16z" fill="#fff6e0"/><circle cx="60" cy="54" r="30" fill="#f0b98a"/>' + face + extra;
+  }
+  var trCalm = '<circle cx="50" cy="52" r="3.4" fill="#2a1a12" stroke="none"/><circle cx="70" cy="52" r="3.4" fill="#2a1a12" stroke="none"/><path d="M50 66q10 8 20 0" fill="none"/>';
+  var trSly = '<path d="M44 51h12M64 51h12"/><circle cx="52" cy="53" r="2.8" fill="#2a1a12" stroke="none"/><circle cx="72" cy="53" r="2.8" fill="#2a1a12" stroke="none"/><path d="M48 66q14 10 26-3" fill="none"/>';
+  var trPres = trPerson('#24666b', trCalm, '<path d="M36 30V8q24-7 48 0v22z" fill="#2a1a12"/><path d="M36 24h48" stroke="#e9a825" stroke-width="6"/><path d="M26 31h68" stroke-width="7"/><path d="M40 88l30 30M46 84l30 30" stroke="#e9a825" stroke-width="5"/>');
+  var trBomber = trPerson('#b52e1d', trSly, '<path d="M30 44q2-28 30-28t30 28q-30-12-60 0z" fill="#2a1a12"/><path d="M44 62q8-6 16 0 8-6 16 0-8 8-16 3-8 5-16-3z" fill="#2a1a12"/><circle cx="94" cy="96" r="20" fill="#2a1a12"/><path d="M104 79q10-6 6-18" fill="none"/><path d="M110 46v9M99 60h8M102 51l5 5M118 51l-5 5" stroke="#e9a825"/><path d="M83 90q3-7 10-8" stroke="#fff6e0" fill="none"/>');
+  function keg(cls) {
+    return trSvg('<circle cx="56" cy="72" r="38" fill="#2a1a12"/><rect x="66" y="26" width="22" height="18" rx="3" transform="rotate(38 77 35)" fill="#2a1a12"/><path d="M84 28q8-18 26-10" fill="none"/><path d="M110 4v10M110 24v8M98 18h8M116 18h4M101 9l5 5M119 9l-5 5" stroke="#fff6e0"/><path d="M32 62q6-16 22-18" stroke="#fff6e0" fill="none" stroke-width="5"/>', cls);
+  }
+
   var html = {
+    'two-rooms':
+      '<div class="pv-in"><div class="r-hero">' + trSvg(trPres, 'r-man') + keg('r-keg') + trSvg(trBomber, 'r-man') + '</div>' +
+      '<div class="r-h">Two Rooms<br>&amp; a Boom</div><div class="r-say">Strike once. Choose your room.</div>' +
+      '<div class="r-seg"><span>Basic</span><span>Advanced</span></div>' +
+      '<div class="r-fld">Your name</div><div class="r-go">Create a room</div>' +
+      '<div class="r-join"><div class="r-fld">CODE</div><div class="r-gh">Join</div></div></div>',
+
+    'just-one':
+      '<div class="pv-in"><div class="t-top"><div class="t-title"><span>JUST</span><span>ONE</span></div></div>' +
+      '<div class="t-hero">' + postmark + pigeon(140, true, false) + '</div>' + scene +
+      '<div class="t-say">GREAT MINDS CANCEL OUT</div>' +
+      '<div class="t-fld"><small>Your name</small></div><div class="t-go">Start a room</div>' +
+      '<div class="t-join"><div class="t-fld"><small>Room code</small></div><div class="t-gh">Join</div></div></div>',
+
+    'herd-mentality':
+      '<div class="pv-in"><div class="h-letters">' + herdLetters + '</div><div class="h-word">Mentality</div>' +
+      '<div class="h-herd">' + cow(70, '#ffd166', 'happy', 't1') + cow(92, '#fffdf6', 'wink') + cow(70, '#9bd1e5', 'happy', 't2') +
+      '<span class="h-stray">' + cow(52, '#f7a8c8', 'sad', 't3') + '<em>moo?</em></span></div>' + grass +
+      '<div class="h-say">Think like the herd. Don’t be the odd cow out.</div>' +
+      '<div class="h-note"><b></b><small>Your name</small><span>write it here</span></div>' +
+      '<div class="h-go">Start a room</div>' +
+      '<div class="h-note y"><b></b><small>Join with a code</small><div class="h-row"><span>CODE</span><u>Join</u></div></div></div>',
+
     acquire:
       '<div class="pv-in"><div class="a-row"><span class="a-pill">Rulebook</span><span class="a-gear">' + gear + '</span></div>' +
       '<div class="a-word">Acquire</div><div class="a-dots" aria-hidden="true">' + dots + '</div>' +
@@ -448,7 +645,7 @@ window.HUB.linkAttrs = function (app) {
     });
   }
   window.addEventListener('resize', function () { document.querySelectorAll('.pv').forEach(fit); });
-  window.HubPreview = { mount: mount, fit: fit, has: function (id) { return !!html[id]; } };
+  window.HubPreview = { mount: mount, fit: fit, cow: cow, grass: grass, letters: herdLetters, pigeon: pigeon, hill: hill, keg: keg, has: function (id) { return !!html[id]; } };
 })();
 
 </script>
@@ -463,6 +660,9 @@ window.HUB.linkAttrs = function (app) {
     if (a.id === 'acquire') return '<span class="t-acq">Acquire</span>';
     if (a.id === 'judgement') return '<span class="t-jud">Judgement</span>';
     if (a.id === 'asshole') return '<span class="t-ass">Asshole</span>';
+    if (a.id === 'herd-mentality') return '<span class="t-herd" role="img" aria-label="Herd Mentality"><span class="tiles">' + HubPreview.letters + '</span><b aria-hidden="true">Mentality</b></span>';
+    if (a.id === 'two-rooms') return '<span class="t-two" role="img" aria-label="Two Rooms and a Boom"><span>Two Rooms</span><span>&amp; a Boom</span></span>';
+    if (a.id === 'just-one') return '<span class="t-one" role="img" aria-label="Just One"><span>Just</span><span>One</span></span>';
     if (a.id === 'secret-kale') return '<span class="t-kal"><span>Secret</span><b>Kale</b></span>';
     return '<span class="t-gen">' + a.name + '</span>';
   }
@@ -474,6 +674,9 @@ window.HUB.linkAttrs = function (app) {
     if (a.id === 'asshole') {
       return '<span class="deco org" aria-hidden="true"><i class="f"></i><i></i><span class="row"><i></i><i></i><i></i></span><i class="d"></i><i class="d r"></i></span>';
     }
+    if (a.id === 'herd-mentality') return '<span class="deco" aria-hidden="true">' + HubPreview.cow(64, '#fffdf6', 'wink', 'moo') + '</span>' + HubPreview.grass;
+    if (a.id === 'two-rooms') return '<span class="deco tbox" aria-hidden="true">' + HubPreview.keg('') + '</span>';
+    if (a.id === 'just-one') return '<span class="deco" aria-hidden="true">' + HubPreview.pigeon(84, true, false, 'bird') + '</span>' + HubPreview.hill;
     if (a.id === 'secret-kale') {
       return '<span class="deco mt" aria-hidden="true"><i class="d">D</i><b>?</b><i class="r">R</i></span>';
     }
@@ -511,7 +714,7 @@ window.HUB.linkAttrs = function (app) {
     var shot = HubPreview.has(a.id);
     html += '<article class="box' + (a.status === 'soon' ? ' soon' : '') + '" data-id="' + a.id + '" style="--n:' + i + ';' + pal + '">' +
       '<button class="spine" type="button" aria-expanded="false" aria-controls="' + id + '">' +
-        '<span class="ttl">' + title(a) + '<span class="kind">' + a.kind + ' · ' + a.count + ' players</span></span>' + deco(a) +
+        '<span class="ttl">' + title(a) + '<span class="kind">' + a.kind + ' · <span class="nb">' + a.count + ' players</span></span></span>' + deco(a) +
         '<span class="cue"><span class="badge">' + a.count + '</span>' + plus + '</span>' +
         (a.status === 'soon' ? '<span class="tape">In the works</span>' : '') +
       '</button>' +
