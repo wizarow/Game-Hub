@@ -366,7 +366,7 @@ window.HUB.linkAttrs = function (app) {
     if (a === 'notnow') args.p_approved = false;
     if (a === 'host') args.p_approved = !on;
     if (a === 'block') {
-      if (!on && !confirm('Block ' + b.getAttribute('data-name') + '? They can’t join or start rooms until you unblock them.')) return;
+      if (!on && !confirm('Block ' + b.getAttribute('data-name') + '? They can’t start rooms, or join while signed in. Signed out, they can still join with a room code.')) return;
       args.p_blocked = !on;
     }
     busy = true; b.disabled = true;

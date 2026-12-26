@@ -2,11 +2,11 @@
 <html lang="en"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#C9BFF0">
+<meta name="theme-color" content="#120D26">
 <meta name="referrer" content="no-referrer">
 <title>Games night</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Courier+Prime:wght@400;700&family=Big+Shoulders:wght@800;900&family=Bricolage+Grotesque:wght@600;800&family=Hanken+Grotesk:wght@500;600;700&family=Fredoka:wght@500;600;700&family=Gochi+Hand&family=Hind:wght@400;500;600&family=Kalam:wght@400;700&family=Special+Elite&family=Archivo+Narrow:wght@400;700&family=Alfa+Slab+One&family=Cutive+Mono&family=Schibsted+Grotesk:wght@500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Courier+Prime:wght@400;700&family=Big+Shoulders:wght@800;900&family=Bricolage+Grotesque:wght@600;800&family=Hanken+Grotesk:wght@500;600;700&family=Fredoka:wght@500;600;700&family=Gochi+Hand&family=Hind:wght@400;500;600&family=Kalam:wght@400;700&family=Special+Elite&family=Archivo+Narrow:wght@400;700&family=Alfa+Slab+One&family=Cutive+Mono&family=Schibsted+Grotesk:wght@500;600;700;800&family=Yellowtail&display=swap">
 <style>
 /* Phone-screen previews of the three apps, redrawn from each app's own design.
    Each is authored at 390 x 600 and scaled to fit by previews.js (sets --s). */
@@ -268,6 +268,27 @@ h1{margin:0;font-weight:800;font-size:clamp(1.75rem,8vw,2.25rem);line-height:1;l
 
 </style>
 <style>
+/* ---------- the night sky: the title, with the moon coming up over the rooftops ---------- */
+.sky{position:relative;isolation:isolate;padding:max(14px,env(safe-area-inset-top)) 0 46px;color:#F7F5FC}
+/* the rooftops are cut out of the sky, so the wall itself shows through as the skyline */
+.sky::before{content:'';position:absolute;inset:0;z-index:-2;background:linear-gradient(180deg,#120D26,#2A2153 62%,#55468C);
+  -webkit-mask-image:linear-gradient(#000,#000),var(--roofs);-webkit-mask-size:100% calc(100% - 32px),348px 34px;-webkit-mask-position:top,bottom;-webkit-mask-repeat:no-repeat,repeat-x;
+  mask-image:linear-gradient(#000,#000),var(--roofs);mask-size:100% calc(100% - 32px),348px 34px;mask-position:top,bottom;mask-repeat:no-repeat,repeat-x;
+  --roofs:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 348 34'%3E%3Cpath d='M0 1H348V22H318V18H286V26H258L240 10L222 26H190V14H174V6H164V14H150V26H128V16H96V22H62V12L44 4L26 12V22H0Z'/%3E%3C/svg%3E")}
+.stars{position:absolute;inset:0;width:100%;height:100%;z-index:-1;fill:#FFF3C4;pointer-events:none}
+.sky-in{position:relative;max-width:520px;margin:0 auto;padding:0 18px}
+.sky-top{display:flex;justify-content:flex-end;min-height:46px}
+.sky h1{position:relative;z-index:1;margin-top:2px;font-size:inherit;letter-spacing:0}
+.sky h1 .g{display:block;font:800 3.3rem/50px 'Bricolage Grotesque','Schibsted Grotesk',system-ui,sans-serif;letter-spacing:-.03em}
+.sky h1 .n{display:block;width:max-content;margin:-6px 0 0 96px;padding-right:6px;font:400 3.5rem/1 'Yellowtail','Brush Script MT',cursive;color:#FFD86B;transform:rotate(-6deg);transform-origin:left center}
+.moon{position:absolute;right:26px;bottom:14px;width:76px;height:76px;animation:moonrise 1.6s var(--ease) backwards}
+@keyframes moonrise{from{opacity:0;transform:translateY(52px) rotate(-30deg)}}
+.sky .me{color:var(--ink);box-shadow:0 2px 6px rgba(0,0,0,.4)}
+.sky :focus-visible{outline-color:#FFD86B}
+@media (max-width:379px){.sky-in{padding:0 12px}.moon{right:12px;width:64px;height:64px}}
+.stage{padding-top:0}
+.hello:empty{display:none}
+
 /* ---------- the shelf: every game as an upright box ---------- */
 h2{margin:22px 0 14px;font-size:1rem;font-weight:800;line-height:1.2}
 .spines{display:flex;align-items:flex-end;gap:3px;height:172px;padding:0 1px}
@@ -403,9 +424,12 @@ h2{margin:22px 0 14px;font-size:1rem;font-weight:800;line-height:1.2}
 @media (max-width:379px){.t-pic{font-size:1.55rem}.pframe{width:56px;height:50px}.t-cn{font-size:1.5rem}.spies{width:54px;height:52px}.t-two{font-size:1.35rem}.tbox{width:58px;height:54px}.tbox svg{width:38px;height:38px}.t-ass{font-size:1.5rem}.org{width:54px}.org i{width:40px}.org .row i{width:16px}.t-jud{font-size:1.85rem}.jc{width:52px;height:48px}}
 @media (max-width:359px){.dots,.org,.mt,.gs,.moo,.bird,.tbox,.jc,.pframe,.spies{display:none}}
 @media (min-width:960px){
-  .stage{max-width:1100px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,480px);grid-template-areas:"head head" "start table" "by by";grid-template-rows:auto 1fr auto;column-gap:48px;align-content:start}
-  .head,.hello{grid-area:head}
-  .hello{margin-top:56px}
+  .sky-in{max-width:1100px}
+  .sky h1 .g{font-size:4.5rem;line-height:68px}
+  .sky h1 .n{margin-left:136px;font-size:4.75rem}
+  .moon{width:112px;height:112px;right:64px;bottom:22px}
+  .stage{max-width:1100px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,480px);grid-template-areas:"hello hello" "start table" "by by";grid-template-rows:auto 1fr auto;column-gap:48px;align-content:start}
+  .hello{grid-area:hello}
   .start{grid-area:start;align-self:start;position:sticky;top:24px}
   .table{grid-area:table;margin-top:22px}
   .by{grid-area:by}
@@ -414,15 +438,22 @@ h2{margin:22px 0 14px;font-size:1rem;font-weight:800;line-height:1.2}
   .s b{font-size:1.2em}
 }
 .by a{display:inline-block;margin:-14px 0;padding:14px 6px}
-@media (prefers-reduced-motion:reduce){.box,.s,.go,.warm::before,.ext-list a{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){.box,.s,.go,.moon,.warm::before,.ext-list a{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<header class="sky">
+  <svg class="stars" aria-hidden="true">
+    <defs><path id="star" d="M0-7C1-2 2-1 7 0C2 1 1 2 0 7C-1 2-2 1-7 0C-2-1-1-2 0-7Z"/><path id="dot" d="M0-4C.6-1.2 1.2-.6 4 0C1.2.6.6 1.2 0 4C-.6 1.2-1.2.6-4 0C-1.2-.6-.6-1.2 0-4Z"/></defs>
+    <use href="#star" x="7%" y="13%"/><use href="#dot" x="34%" y="9%"/><use href="#star" x="55%" y="21%"/><use href="#dot" x="44%" y="16%"/><use href="#star" x="91%" y="78%"/><use href="#dot" x="8%" y="76%"/><use href="#dot" x="67%" y="74%"/><use href="#dot" x="31%" y="84%"/><use href="#star" x="78%" y="10%"/><use href="#dot" x="96%" y="36%"/>
+  </svg>
+  <div class="sky-in">
+    <div class="sky-top" id="chip"></div>
+    <svg class="moon" viewBox="0 0 76 76" aria-hidden="true"><path d="M50 8A32 32 0 1 0 68 56A27 27 0 0 1 50 8Z" fill="#FFE59A"/><circle cx="24" cy="36" r="4" fill="#EFCB6B"/><circle cx="33" cy="54" r="2.6" fill="#EFCB6B"/></svg>
+    <h1><span class="g">Games</span> <span class="n">night</span></h1>
+  </div>
+</header>
 <main class="stage">
-  <header class="head">
-    <h1>Games night</h1>
-    <div id="chip"></div>
-  </header>
   <div class="hello" id="hello"></div>
   <section class="start" aria-labelledby="h-start">
     <h2 id="h-start">Start something</h2>
