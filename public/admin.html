@@ -26,6 +26,11 @@ button,input{font:inherit;color:inherit}
 button{cursor:pointer}
 input{caret-color:var(--ink)}
 a{color:inherit}
+/* phones: no double-tap wait, no text selection on controls, and a press you can see */
+button,a{touch-action:manipulation}
+button{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+button:active:not(:disabled),.btn:active{filter:brightness(1.18)}
+.s:active{filter:brightness(.94)}
 
 .stage{max-width:520px;margin:0 auto;padding:max(20px,env(safe-area-inset-top)) 18px max(16px,env(safe-area-inset-bottom))}
 @media (max-width:379px){.stage{padding-left:12px;padding-right:12px}}
@@ -101,6 +106,11 @@ h2{display:flex;align-items:center;gap:8px;margin:28px 0 12px;font-size:1.0625re
 .log time{flex:none;font-size:.75rem;color:var(--ink-soft);font-variant-numeric:tabular-nums}
 .empty{padding:14px 0;font-weight:600;font-size:.9375rem}
 .head .btn{min-height:40px;padding:0 14px}
+.rec{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0}
+.rec span{min-width:0;font-weight:700;overflow-wrap:anywhere}
+.rec small{display:block;font-size:.8125rem;font-weight:500;color:var(--ink-soft)}
+.rec.off span{text-decoration:line-through;text-decoration-thickness:1px}
+.rec .btn{flex:none;min-width:96px;padding:0 12px}
 </style>
 </head>
 <body>
@@ -118,7 +128,8 @@ h2{display:flex;align-items:center;gap:8px;margin:28px 0 12px;font-size:1.0625re
    Optional per-app colours: palette: { bg, fg, rim, chipbg, chipfg }. With no matching preview in previews.js the lid shows text only. */
 window.HUB = {
   title: 'Games night',
-  /* spine: a shorter name for the box's spine on the shelf. door: true = the app checks who you are. */
+  /* spine: a shorter name for the box's spine on the shelf. door: true = the app checks who you are.
+     join: what goes before a room code in the app's join link ('/?room=' when not given). */
   byline: 'Ishan Atul’s Render',
   newTab: true,
   /* Sign-in (Supabase). Both are public values: the project URL and the publishable key, never the secret key.
@@ -136,7 +147,9 @@ window.HUB = {
       count: '5–12',
       status: 'play',
       cta: 'Open the app',
-      url: 'https://acquire-miba.onrender.com'
+      url: 'https://acquire-miba.onrender.com',
+      join: '/r/',
+      door: true
     },
     {
       id: 'judgement',
@@ -159,7 +172,9 @@ window.HUB = {
       count: '1–12',
       status: 'play',
       cta: 'Open the app',
-      url: 'https://asshole.onrender.com'
+      url: 'https://asshole.onrender.com',
+      join: '/?r=',
+      door: true
     },
     {
       id: 'secret-kale',
@@ -170,7 +185,9 @@ window.HUB = {
       count: '5–10',
       status: 'play',
       cta: 'Open the app',
-      url: 'https://secret-kale.onrender.com'
+      url: 'https://secret-kale.onrender.com',
+      join: '/?r=',
+      door: true
     },
     {
       id: 'herd-mentality',
@@ -182,7 +199,8 @@ window.HUB = {
       count: '6–20',
       status: 'play',
       cta: 'Open the app',
-      url: 'https://herd-mentality-9brl.onrender.com'
+      url: 'https://herd-mentality-9brl.onrender.com',
+      door: true
     },
     {
       id: 'just-one',
@@ -193,7 +211,8 @@ window.HUB = {
       count: '3–20',
       status: 'play',
       cta: 'Open the app',
-      url: 'https://just-one-v4r3.onrender.com'
+      url: 'https://just-one-v4r3.onrender.com',
+      door: true
     },
     {
       id: 'two-rooms',
@@ -205,7 +224,8 @@ window.HUB = {
       count: '6–30',
       status: 'play',
       cta: 'Open the app',
-      url: 'https://two-rooms-and-a-boom-lce9.onrender.com'
+      url: 'https://two-rooms-and-a-boom-lce9.onrender.com',
+      door: true
     },
     {
       id: 'pictionary',
@@ -216,7 +236,8 @@ window.HUB = {
       count: '3–20',
       status: 'play',
       cta: 'Open the app',
-      url: 'https://pictionary-axbu.onrender.com'
+      url: 'https://pictionary-axbu.onrender.com',
+      door: true
     },
     {
       id: 'codenames',
@@ -227,7 +248,8 @@ window.HUB = {
       count: '2–20',
       status: 'play',
       cta: 'Open the app',
-      url: 'https://codenames-myk9.onrender.com'
+      url: 'https://codenames-myk9.onrender.com',
+      door: true
     }
   ],
   /* A link to someone else's site, with a few of its games listed under it. Not apps of yours:
@@ -328,10 +350,35 @@ window.HUB.linkAttrs = function (app) {
     if (s < 86400) return Math.floor(s / 3600) + ' h ago';
     return d.toLocaleDateString(undefined, { day: 'numeric', month: 'short' });
   }
-  var DID = { start: 'started a room', join: 'joined', watch: 'joined to watch', claim: 'took their seat back', 'let in': 'was let in', 'asked to host': 'asked to host' };
+  var KIND = { codenames: 'Codenames word', justone: 'Just One word', herd: 'Herd Mentality question', draw: 'Pictionary word', acquire: 'Acquire category' };
+  var whole = {};   // lists the admin has opened in full
+  function records(r) {
+    if (!r) return '';
+    function list(key, title, rows, none, line) {
+      var shown = whole[key] ? rows : rows.slice(0, 8);
+      return '<h2>' + title + '</h2><ul class="list">' + (rows.length ? shown.map(function (x) {
+        var l = line(x);
+        return '<li class="rec' + (x.removed ? ' off' : '') + '"><span>' + l[0] + '<small>' + l[1] + '</small></span><button type="button" class="btn quiet" data-h="' + key + '" data-id="' + (x.id | 0) + '" data-off="' + !!x.removed + '" aria-label="' + (x.removed ? 'Restore ' : 'Remove ') + l[0] + '">' + (x.removed ? 'Restore' : 'Remove') + '</button></li>';
+      }).join('') : '<li class="empty">' + none + '</li>') + '</ul>' +
+        (rows.length > shown.length ? '<button type="button" class="link" data-all="' + key + '">Show all ' + rows.length + '</button>' : '');
+    }
+    return list('result', 'Results', r.results || [], 'No finished games yet.', function (x) {
+        return [esc(gameName(x.game)) + ' · ' + (x.winners ? esc(x.winners) + ' won' : 'no winner'), x.players + ' players · ' + ago(x.at) + (x.removed ? ' · not counted' : '')];
+      }) +
+      list('item', 'The group’s words and categories', r.items || [], 'Nothing yet. New and thumbed-down words show up here.', function (x) {
+        return [esc(x.text), (KIND[x.kind] || esc(x.kind)) + (x.spicy ? ' (18+)' : '') + ' · ' + plural(x.games, 'game') + (x.disliked ? ' · thumbed down' : '') + (x.removed ? ' · removed' : '')];
+      }) +
+      list('drawing', 'Hall of fame drawings', r.drawings || [], 'No drawings yet.', function (x) {
+        return [esc(x.word) + ', by ' + esc(x.artist), ago(x.at) + (x.removed ? ' · removed' : '')];
+      });
+  }
+  function plural(n, w) { return n + ' ' + w + (n === 1 ? '' : 's'); }
+  var DID = { create: 'opened a room', start: 'started a game', join: 'joined', watch: 'joined to watch', claim: 'took their seat back', 'let in': 'was let in', 'asked to host': 'asked to host' };
   function gameName(id) { var a = HUB.byId(id); return a ? a.name : ''; }
 
-  function paint(people, visits) {
+  var last = [[], [], null];
+  function paint(people, visits, recs) {
+    last = [people, visits, recs];
     var asking = people.filter(function (p) { return p.asked && !p.approved && !p.blocked; });
     var h = '';
     if (asking.length) h += '<h2>Asking to host <span class="count">' + asking.length + '</span></h2>' + asking.map(function (p) {
@@ -345,21 +392,34 @@ window.HUB.linkAttrs = function (app) {
         '<button type="button" class="btn stop" data-a="block" data-id="' + esc(p.id) + '" data-name="' + esc(p.name) + '" aria-pressed="' + !!p.blocked + '" aria-label="Block ' + esc(p.name) + '">' + (p.blocked ? 'Blocked' : 'Block') + '</button></div>';
       return '<li class="person"><span class="id"><b>' + esc(p.name) + '</b><small>' + esc(p.email) + ' · seen ' + ago(p.seen) + '</small></span>' + acts + '</li>';
     }).join('') + '</ul>';
-    h += '<h2>Recent activity</h2><ul class="list log">' + (visits.length ? visits.map(function (v) {
+    var seen = whole.visit ? visits : visits.slice(0, 12);
+    h += '<h2>Recent activity</h2><ul class="list log">' + (visits.length ? seen.map(function (v) {
       var where = [gameName(v.game), v.room].filter(Boolean).join(' ');
       return '<li><span><b>' + esc(v.who) + '</b> ' + esc(DID[v.action] || v.action) + (v.action === 'let in' && v.by ? ' by ' + esc(v.by) : '') + (where ? ' · ' + esc(where) : '') + '</span><time datetime="' + esc(v.at) + '">' + ago(v.at) + '</time></li>';
-    }).join('') : '<li class="empty">Nothing yet. Sign-ins and rooms show up here.</li>') + '</ul>';
+    }).join('') : '<li class="empty">Nothing yet. Sign-ins and rooms show up here.</li>') + '</ul>' +
+      (visits.length > seen.length ? '<button type="button" class="link" data-all="visit">Show all ' + visits.length + '</button>' : '');
+    h += records(recs);
     var y = window.scrollY;
     body.innerHTML = h;
     window.scrollTo(0, y);
     loaded = true;
   }
   function refresh() {
-    return Promise.all([GN.rpc('gn_admin_people'), GN.rpc('gn_admin_visits')]).then(function (r) { paint(r[0] || [], r[1] || []); });
+    return Promise.all([GN.rpc('gn_admin_people'), GN.rpc('gn_admin_visits'), GN.rpc('gn_admin_records').catch(function () { return null; })])
+      .then(function (r) { paint(r[0] || [], r[1] || [], r[2]); });
   }
 
   body.addEventListener('click', function (e) {
     if (e.target.closest('.gsign')) { GN.signIn().catch(function () { toast('Couldn’t reach Google sign-in. Try again.'); }); return; }
+    var all = e.target.closest('[data-all]');
+    if (all) { whole[all.getAttribute('data-all')] = true; paint(last[0], last[1], last[2]); return; }
+    var hide = e.target.closest('[data-h]');
+    if (hide && !busy) {
+      busy = true; hide.disabled = true;
+      GN.rpc('gn_admin_hide', { p_what: hide.getAttribute('data-h'), p_id: +hide.getAttribute('data-id'), p_removed: hide.getAttribute('data-off') !== 'true' })
+        .then(refresh).catch(function () { hide.disabled = false; toast('That did not go through. Try again.'); }).then(function () { busy = false; });
+      return;
+    }
     var b = e.target.closest('[data-a]'); if (!b || busy) return;
     var a = b.getAttribute('data-a'), args = { p_id: b.getAttribute('data-id') }, on = b.getAttribute('aria-pressed') === 'true';
     if (a === 'approve') args.p_approved = true;
